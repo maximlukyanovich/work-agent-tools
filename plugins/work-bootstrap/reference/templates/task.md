@@ -42,7 +42,9 @@ the plan is approved, before the first production edit, it names the
 project's skills for placement, components and tests to load — the testing
 skill again when the plan was approved in another session: skills match on
 context unreliably, and the rules they carry are the ones a review finds
-broken. Its plan carries the sections `kickoff` names — the state table, the
+broken. The plan names every skill the command loaded, so a skipped one
+shows before the code: observed on a live project, a task loaded only its
+planning skill and planned without the project's UI rules. Its plan carries the sections `kickoff` names — the state table, the
 framework behaviour with file:line, the line on the structural option.
 
 **The change sets the process.** Every fresh session starts by re-reading

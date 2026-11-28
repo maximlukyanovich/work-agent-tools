@@ -198,9 +198,10 @@ does not raise it again.
 7. **Gaps.** Layers from the model that are absent. Absence is allowed — but it
    must be deliberate and written down, with the conditions that would fill it.
 
-8. **A merge that ends in silence.** Does every command that merges offer the
-   closing steps afterwards — result comment, worklog, branch deletion,
-   anything raised for another team? Does it delete the remote branch as
+8. **A merge that ends in silence.** Does every command that merges offer a
+   plan document tracked in git its status edit before the push, and the
+   closing steps afterwards — result comment, worklog, the status of a plan
+   kept outside git, branch deletion, anything raised for another team? Does it delete the remote branch as
    the profile's `delete branch` says (`ask` without the key), and does the
    platform's setting agree — `delete_branch_on_merge` on GitHub,
    `remove_source_branch_after_merge` on GitLab, read only — and below
@@ -219,7 +220,8 @@ does not raise it again.
    first code, load `kickoff` before it asks and the
    testing skill before it writes the plan — and does its plan carry the
    state table, with the testing skill's state lists among its rows, the
-   framework pointers and the structural line? Does its answer name the
+   framework pointers and the structural line, and name every skill it
+   loaded? Does its answer name the
    change's level on its first line — small, normal, critical — by the
    surface of behaviour, a new isolated module with its wiring small, with
    a short plan and a yes for a small change, and does the review recommend a fresh

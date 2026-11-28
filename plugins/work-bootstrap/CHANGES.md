@@ -921,3 +921,17 @@ Check: checklist — "A heavy local run leaves the machine usable"; templates �
 `gate.md`, "Red under load is not red by code"; audit §6.
 Applies to: projects whose gate or tests run locally; the lock only on the
 developer's yes, a no recorded as advice, not a finding.
+
+## 2026-11-28 · plan-status-at-merge
+
+What: a plan document the project tracks in git — a roadmap — gets its
+status edit in the task's branch, as a commit the merge command offers
+before the push; the row names the branch, and the next such edit replaces
+merged branch names with merge request numbers. A plan kept outside git is
+an item of the closing question after the merge. The task command's plan
+names every skill it loaded.
+Check: checklist — the task command's and the merge command's items;
+templates — `merge.md`, "The plan's status travels with the work" and the
+closing steps, `task.md`; audit §8 and the task command's mirror check.
+Applies to: projects with a merge command and a plan document; the task
+command of every project.
