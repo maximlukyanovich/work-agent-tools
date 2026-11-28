@@ -85,10 +85,16 @@ echo "no result"; exit 1
 ### The plan's status travels with the work
 
 A roadmap or another plan document the project tracks in git is edited in
-the branch and goes into the same merge request: the merge command offers
-the status edit as a commit before the push, by the document's own
-conventions, and the row names the branch, since the merge request has no
-number yet. The same edit replaces the branch names of rows already merged
+the branch and goes into the same merge request: unless the rows the merge
+moves already hold their new statuses, the merge command offers the status
+edit as a commit before the push, by the document's own conventions —
+whatever else the branch changed in the document. The task's row takes the
+status it holds
+once merged — the document's word for done, or for awaiting release where a
+release follows the merge — since the edit lands with the merge and an
+`in progress` would stay after it; it names the branch, since the merge
+request has no number yet. A row the work unblocked moves to its new status
+in the same edit, which also replaces the branch names of rows already merged
 with their merge request numbers. A plan kept outside git — ignored, local,
 in another repository — gets its edit as an item of the closing question
 below. Observed on a live project: a local roadmap no merge touched kept recommending work

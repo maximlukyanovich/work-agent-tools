@@ -199,7 +199,9 @@ does not raise it again.
    must be deliberate and written down, with the conditions that would fill it.
 
 8. **A merge that ends in silence.** Does every command that merges offer a
-   plan document tracked in git its status edit before the push, and the
+   plan document tracked in git, unless the rows the merge moves already
+   hold their new statuses, its status edit before the push — the status the row holds
+   once merged, a row the work unblocked moved with it — and the
    closing steps afterwards — result comment, worklog, the status of a plan
    kept outside git, branch deletion, anything raised for another team? Does it delete the remote branch as
    the profile's `delete branch` says (`ask` without the key), and does the
@@ -221,7 +223,7 @@ does not raise it again.
    testing skill before it writes the plan — and does its plan carry the
    state table, with the testing skill's state lists among its rows, the
    framework pointers and the structural line, and name every skill it
-   loaded? Does its answer name the
+   loaded and the ones its first production edit will load? Does its answer name the
    change's level on its first line — small, normal, critical — by the
    surface of behaviour, a new isolated module with its wiring small, with
    a short plan and a yes for a small change, and does the review recommend a fresh

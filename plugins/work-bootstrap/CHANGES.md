@@ -926,10 +926,13 @@ developer's yes, a no recorded as advice, not a finding.
 
 What: a plan document the project tracks in git — a roadmap — gets its
 status edit in the task's branch, as a commit the merge command offers
-before the push; the row names the branch, and the next such edit replaces
-merged branch names with merge request numbers. A plan kept outside git is
-an item of the closing question after the merge. The task command's plan
-names every skill it loaded.
+before the push, unless the rows the merge moves already hold their new
+statuses; the task's row takes the status it holds once merged and names the branch, a row the work unblocked moves
+to its new status in the same edit, and the next such edit
+replaces merged branch names with merge request numbers. A plan kept outside
+git is an item of the closing question after the merge. The task command's
+plan names every skill it loaded and the ones its first production edit
+will load.
 Check: checklist — the task command's and the merge command's items;
 templates — `merge.md`, "The plan's status travels with the work" and the
 closing steps, `task.md`; audit §8 and the task command's mirror check.
