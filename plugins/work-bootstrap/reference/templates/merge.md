@@ -82,6 +82,24 @@ done
 echo "no result"; exit 1
 ```
 
+### The plan's status travels with the work
+
+A roadmap or another plan document the project tracks in git is edited in
+the branch and goes into the same merge request: unless the rows the merge
+moves already hold their new statuses, the merge command offers the status
+edit as a commit before the push, by the document's own conventions —
+whatever else the branch changed in the document. The task's row takes the
+status it holds
+once merged — the document's word for done, or for awaiting release where a
+release follows the merge — since the edit lands with the merge and an
+`in progress` would stay after it; it names the branch, since the merge
+request has no number yet. A row the work unblocked moves to its new status
+in the same edit, which also replaces the branch names of rows already merged
+with their merge request numbers. A plan kept outside git — ignored, local,
+in another repository — gets its edit as an item of the closing question
+below. Observed on a live project: a local roadmap no merge touched kept recommending work
+merged days before.
+
 ### A command that merges must offer the closing steps
 
 Merging is the moment a task stops being visible. Whatever is not done in the
@@ -91,6 +109,8 @@ asked every time**, covering:
 
 - **the result comment** on the issues the branch touched;
 - **the worklog**;
+- **the plan's status**, when the plan lives outside git — the task's row to
+  where finished work goes, a row it unblocked to its new status;
 - **deleting the branch** — locally, and on the remote when the profile's
   `delete branch` is `ask` or missing; with `merge` the merge command has
   deleted the remote branch without asking, with `platform` the platform

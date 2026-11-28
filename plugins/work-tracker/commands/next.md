@@ -34,7 +34,12 @@ can reach only one of them says so and ranks on what it has.
 3. **Read the repository, when the command runs inside one.** The profile's
    roadmap and open-stubs documents (`docs/planning/roadmap.md`,
    `docs/planning/todo.md` or what the profile names), the current branch and
-   whether its work is already merged. These carry the blockers the tracker does not:
+   whether its work is already merged, and the merge requests merged lately,
+   from the profile's platform — `glab mr list --merged` on GitLab,
+   `gh pr list --state merged --limit 10` on GitHub; `git log` does not
+   replace it, since a squash or fast-forward merge names no request: a
+   merge deletes its branch, and a roadmap row still planned for merged
+   work is housekeeping, not a candidate. These carry the blockers the tracker does not:
    "adaptive design does not exist", "backend contract not published".
 
 4. **Work out, per open issue:**

@@ -22,7 +22,9 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       the issue's description against its sources and drafts an update in
       the plan, posted on a yes before the first code. Its plan
       carries `kickoff`'s state table — the testing skill's state lists among
-      its rows — framework pointers and structural line. Its answer names
+      its rows — framework pointers and structural line, and names every
+      skill the command loaded and the ones the first production edit will
+      load. Its answer names
       the change's level on its first line — small, normal or critical — by
       the surface of behaviour, a new isolated module with its wiring being
       small, and a small change gets a short plan in chat and a yes, not
@@ -47,8 +49,12 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       branch pipelines), bounded in time, its
       errors visible, only `success` green; the review reads its head the
       same way.
-- [ ] Any command that merges ends by offering the closing steps — result
-      comment, worklog, branch deletion, anything raised for another team —
+- [ ] Any command that merges offers a plan document tracked in git, unless
+      the rows the merge moves already hold their new statuses, its status edit as a
+      commit before the push — the status the row holds once merged, a row
+      the work unblocked moved with it — and ends by offering the
+      closing steps — result comment, worklog, the status of a plan kept
+      outside git, branch deletion, anything raised for another team —
       as one question carrying the current state, and deletes the remote
       branch as the profile's `delete branch` says — `ask` (the default)
       merges without deleting; with `platform`, the platform's setting is on
