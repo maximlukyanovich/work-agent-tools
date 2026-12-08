@@ -12,6 +12,8 @@ Checks what a reviewer should never have to read for:
   - every plugin text — a `*.md` under plugins/ but a README — is at most 10 KB, or a warning says
     so: splitting it is a decision, not drift — and so does a plugin whose command, skill and agent
     descriptions add up to more than 2 KB, since every session the plugin is on carries them;
+  - a command's `$N` or `$ARGUMENTS[N]` at or past the positions its `argument-hint` names gets a
+    warning too: Claude Code counts arguments from `$0`, so it is usually the first read as `$1`;
   - every plugin.json has a MAJOR.MINOR.PATCH `version` and the catalogue has none; a plugin whose
     files differ from the merge base with --base, its README aside, has a version above the one at
     --base's tip, and one whose CHANGES.md gains an entry is raised by a minor at least;
@@ -23,7 +25,7 @@ keeps a CHANGES.md, so it has no section for one; it requires `argument-hint` on
 agents, which no plugin here ships.
 
 Standard library and git only, so CI needs nothing but a Python image. Exit code 1 on any finding;
-a size warning alone leaves it 0, and under GitHub Actions it also becomes an annotation on the file.
+a warning alone leaves it 0, and under GitHub Actions it also becomes an annotation on the file.
 Run: git fetch origin main && python3 scripts/check.py [--base <ref>]   (default origin/main)
 """
 
@@ -173,6 +175,21 @@ for plugin in sorted(p for p in PLUGINS.iterdir() if p.is_dir()):
     if total > DESCRIPTIONS_LIMIT:
         warnings.append((plugin.relative_to(ROOT), f"descriptions add up to {total / 1024:.1f} KB, "
                                                    f"above {DESCRIPTIONS_LIMIT // 1024} KB"))
+
+# ---------------------------------------------------------------- positional arguments
+# Claude Code numbers a command's arguments from zero — `$0` is the first, `$1` the second — and
+# leaves a placeholder no argument fills in the text as written. One at or past the positions
+# `argument-hint` names usually reads the first argument as `$1`; a warning, since a hint can
+# leave a position out.
+HINT_POSITION = re.compile(r"\[[^\]]*\]|<[^>]*>|[^\s\[\]<>|]+")
+PLACEHOLDER = re.compile(r"\$(?:ARGUMENTS\[(\d+)\]|(\d+))")
+for cmd in sorted(PLUGINS.glob("*/commands/*.md")):
+    hint = (frontmatter(cmd) or {}).get("argument-hint", "").strip("'\"")
+    positions = len(HINT_POSITION.findall(hint))
+    for found in sorted({m.group(0) for m in PLACEHOLDER.finditer(cmd.read_text(encoding="utf-8"))
+                         if int(m.group(1) or m.group(2)) >= positions}):
+        warnings.append((cmd.relative_to(ROOT), f"`{found}` is past the {positions} position(s) of "
+                                                f"`argument-hint` — the first argument is `$0`"))
 
 # ---------------------------------------------------------------- versions
 # Claude Code replaces an installed plugin only when its version changes: a

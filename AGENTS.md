@@ -158,8 +158,10 @@ for working on the repository itself.
 
 It also warns, without failing, about a plugin whose command, skill and agent
 descriptions add up to more than 2 KB — they are in every session the plugin is
-on — and about a plugin text above 10 KB — any `*.md`
-under `plugins/` but a README: splitting it is a decision, not drift.
+on — about a plugin text above 10 KB — any `*.md`
+under `plugins/` but a README: splitting it is a decision, not drift — and
+about a command whose `$N` or `$ARGUMENTS[N]` is at or past the positions its
+`argument-hint` names: Claude Code counts arguments from `$0`.
 
 The tests under `tests/` pin what the scripts do — the plugins' and
 `scripts/text_moves.py` — and CI runs them
