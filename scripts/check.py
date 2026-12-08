@@ -188,8 +188,9 @@ for cmd in sorted(PLUGINS.glob("*/commands/*.md")):
     positions = len(HINT_POSITION.findall(hint))
     for found in sorted({m.group(0) for m in PLACEHOLDER.finditer(cmd.read_text(encoding="utf-8"))
                          if int(m.group(1) or m.group(2)) >= positions}):
-        warnings.append((cmd.relative_to(ROOT), f"`{found}` is past the {positions} position(s) of "
-                                                f"`argument-hint` — the first argument is `$0`"))
+        warnings.append((cmd.relative_to(ROOT), f"`{found}` is past the {positions} position(s) of `argument-hint` "
+                                                f"— the first argument is `$0`" if positions else
+                                                f"`{found}` is read, but the command has no `argument-hint`"))
 
 # ---------------------------------------------------------------- versions
 # Claude Code replaces an installed plugin only when its version changes: a
