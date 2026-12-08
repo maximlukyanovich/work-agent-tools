@@ -17,7 +17,8 @@ kept by the project's `scripts/gate_record.py` — a copy of
   profile names a row per path class with a command that really narrows:
   the linter and the formatter on the changed files, the type-check, the
   tests related to them (`vitest related <files> --run`, one app's tests with
-  `--keepdb`) — every part of the gate that reads those paths. A step
+  `--keepdb`) — every part of the gate that reads those paths; `none` only
+  for paths no part reads. A step
   runs the rows of the paths it changed; a path no row covers — shared
   configuration among them: the lockfile, the linter's, type-checker's or
   test runner's config — runs the full gate. With `full gate: ci` it goes to

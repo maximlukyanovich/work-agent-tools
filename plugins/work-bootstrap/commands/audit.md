@@ -210,9 +210,11 @@ does not raise it again.
    line on a prompt offered to the developer, with a worktree prompt's
    entering, leaving and entering again, and the line on a question about a
    decision? Where the formatter formats Markdown, does a wide table of the
-   harness have `<!-- prettier-ignore -->` above it? In a team repository —
-   more than one author in `git log --format=%an -- AGENTS.md` — does §6 name
-   the harness's owner and how a rule there changes, and does `CODEOWNERS`
+   harness have `<!-- prettier-ignore -->` above it, and does §4 name the
+   rule? In a team repository — more than one author in
+   `git log --format=%an -- AGENTS.md`, or §6 says so — does §6 name the
+   harness's owner, how a rule there changes and that the agent names a rule
+   it added in the task's summary, and does `CODEOWNERS`
    give the owner those paths where the platform enforces it? No owner named
    is a finding with a question, never an edit.
 

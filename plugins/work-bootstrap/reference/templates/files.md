@@ -49,6 +49,9 @@ In a team repository §6 names who owns the harness — `AGENTS.md`,
 `CLAUDE.md`, `.claude/`, the git hooks, the profile (Q6) — and says that a
 rule there changes in a change of its own, through that owner, never along
 with a feature; the agent that adds a rule says so in the task's summary.
+A block a framework manages in `AGENTS.md` — Next.js's `nextjs-*` — is not a
+rule: it goes with the work that changed it, and under `CODEOWNERS` that diff
+asks the owner's approval like any other.
 Observed on a live project: a second developer made most edits to
 `AGENTS.md` inside feature commits, unannounced, and the file grew to twice
 its threshold. Where the platform enforces it, `CODEOWNERS` gives those paths

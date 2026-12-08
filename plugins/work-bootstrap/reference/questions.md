@@ -83,9 +83,10 @@ On `platform` with a branch exposed, `setup` names it again and offers to
 protect it. It changes the setting only on a separate yes, by a command it
 shows; without the rights it prints the step for someone who has them.
 
-Last, in a team repository: **who owns the harness** — `AGENTS.md`,
-`CLAUDE.md`, `.claude/`, the git hooks, the profile. Default: the developer
-running `setup`. The answer goes into `AGENTS.md` §6 and, where the platform
+Last, **whether more than one developer works here** — default: yes when
+`git log` has more than one author — and in a team repository **who owns the
+harness**: `AGENTS.md`, `CLAUDE.md`, `.claude/`, the git hooks, the profile.
+Default: the developer running `setup`. The answer goes into `AGENTS.md` §6 and, where the platform
 enforces it, `CODEOWNERS` (`templates/files.md` → AGENTS.md).
 
 **Q7. Commit convention.** Default `:gitmoji: type(scope): Subject (KEY-123)`,

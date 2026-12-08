@@ -964,9 +964,10 @@ a review fix".
 
 What: a chat language the project chose that is not the `language` in the
 developer's `~/.claude/settings.json` goes into `.claude/settings.local.json`
-as `"language": "<language>"` — the user's setting outranks a line in
-`AGENTS.md` and a command's argument, a project's settings outrank the
-user's. The key is this developer's and applies from the next session.
+as `"language": "<language>"`. The user's setting outranks a line in
+`AGENTS.md`; a command's argument holds only for its own session, named in
+its first message; a project's settings outrank the user's. The key is this
+developer's and applies from the next session.
 Check: questions Q8; audit §1.
 Applies to: projects whose chat language differs from a developer's global
 `language` setting.
@@ -1017,4 +1018,5 @@ rule that it changes in a change of its own, through that owner, and the
 agent says in a task's summary that it added a rule; `CODEOWNERS` gives the
 owner those paths where the platform enforces it.
 Check: checklist — "A team repository"; questions Q6; audit §6.
-Applies to: repositories with more than one author of `AGENTS.md`.
+Applies to: team repositories — by Q6, or more than one author of
+`AGENTS.md`.
