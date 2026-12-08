@@ -207,7 +207,13 @@ does not raise it again.
    enters the tree and says to leave before writing to the main tree, then
    enter again, never `cd <tree> && claude`? Does `AGENTS.md` §6 carry the
    line on a prompt offered to the developer, with a worktree prompt's
-   entering, leaving and entering again?
+   entering, leaving and entering again, and the line on a question about a
+   decision? Where the formatter formats Markdown, does a wide table of the
+   harness have `<!-- prettier-ignore -->` above it? In a team repository —
+   more than one author in `git log --format=%an -- AGENTS.md` — does §6 name
+   the harness's owner and how a rule there changes, and does `CODEOWNERS`
+   give the owner those paths where the platform enforces it? No owner named
+   is a finding with a question, never an edit.
 
 7. **Gaps.** Layers from the model that are absent. Absence is allowed — but it
    must be deliberate and written down, with the conditions that would fill it.

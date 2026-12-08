@@ -66,7 +66,9 @@ The order is fixed. Steps are not reordered or skipped.
 
    Order: `AGENTS.md` first — everything else references it — then `CLAUDE.md`,
    the profile, skills, commands, agents, hooks, MCP, docs —
-   `docs/local/README.md` and the efficiency journal among them.
+   `docs/local/README.md` and the efficiency journal among them. In a team
+   repository the harness's owner from Q6 goes into §6 and `CODEOWNERS`, by
+   `${CLAUDE_PLUGIN_ROOT}/reference/templates/files.md`.
 
    The profile gets a `## Harness` section whose `Baseline:` is the id of the
    last entry in `${CLAUDE_PLUGIN_ROOT}/CHANGES.md`: the harness was built

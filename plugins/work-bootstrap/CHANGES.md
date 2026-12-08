@@ -988,3 +988,31 @@ config, Vitest, Biome without `vcs.useIgnoreFile` — ignores
 (`reference/layout.md`, after `.gitignore`).
 Check: checklist — "Every gate tool that does not read `.gitignore`"; audit §6.
 Applies to: projects whose gate runs such a tool.
+
+## 2026-12-08 · wide-tables-ignored
+
+What: where the formatter formats Markdown, each wide table of the harness —
+the commands, the layers, the profile's `targeted checks` — has
+`<!-- prettier-ignore -->` on the line above it, and §4 names the rule next
+to the formatter; one changed cell then changes one line of the diff.
+Check: checklist — "a wide table of the harness"; audit §6.
+Applies to: projects whose formatter formats Markdown.
+
+## 2026-12-08 · question-not-instruction
+
+What: `AGENTS.md` §6 carries a habit — a question about a decision ("is it
+worth…", "is that right?") is answered on the merits, the decision kept with
+its reason unless the developer asks for a change or the argument shows it
+wrong.
+Check: checklist — the `AGENTS.md` §6 item; audit §6.
+Applies to: every project.
+
+## 2026-12-08 · harness-owner
+
+What: a team repository names the harness's owner in `AGENTS.md` §6 —
+`AGENTS.md`, `CLAUDE.md`, `.claude/`, the git hooks, the profile — with the
+rule that it changes in a change of its own, through that owner, and the
+agent says in a task's summary that it added a rule; `CODEOWNERS` gives the
+owner those paths where the platform enforces it.
+Check: checklist — "A team repository"; questions Q6; audit §6.
+Applies to: repositories with more than one author of `AGENTS.md`.

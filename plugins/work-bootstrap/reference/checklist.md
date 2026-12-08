@@ -237,7 +237,14 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       ignored except its README. `docs/local/efficiency-remarks.md` exists,
       and `AGENTS.md` §6 has the line that fills it, and the line on a
       prompt offered to the developer, with a worktree prompt's entering,
-      leaving and entering again.
+      leaving and entering again, and the line on a question about a
+      decision.
+- [ ] A team repository — more than one author of `AGENTS.md` — names the
+      harness's owner in §6, with the rule that the harness changes through
+      that owner, and gives the owner its paths in `CODEOWNERS` where the
+      platform enforces it.
+- [ ] Where the formatter formats Markdown, a wide table of the harness has
+      `<!-- prettier-ignore -->` above it.
 - [ ] `.claude/README.md` is a map with links; the command index is in
       `.claude/COMMANDS.md`; nothing inside `commands/` is not a command.
 - [ ] `.claude/project-profile.md` exists if any shared plugin is installed.
