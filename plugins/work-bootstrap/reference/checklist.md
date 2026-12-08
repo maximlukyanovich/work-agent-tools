@@ -145,8 +145,9 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       by three angles, over the changed lines on a delta: each hunk and its
       function, what a removed line held and where it is restored, the
       callers and callees of a changed function. After a round of fixes the
-      commit command appends a `## Fix round` line — its head, the ids it
-      closes and those it left; the reconcile makes an id `fixed` only when its
+      commit command appends a `## Fix round` line — its head, the subject
+      of the commit it went into, the ids it closes and those it left; the
+      reconcile makes an id `fixed` only when its
       defect is gone at its anchor and angles B and C over the fix's lines
       find nothing — `open`, tagged `fix-critique`, with no new id otherwise
       — and the handoff gives no fix prompt for an id a round left or one
@@ -184,10 +185,11 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       that enters the tree and says to leave before writing to the main tree,
       then enter again, never `cd <tree> && claude`.
 - [ ] A fix to a commit not yet pushed goes into that commit — `--amend`, or
-      `--fixup` and `--autosquash`; review fixes go into one fix commit on
-      top, made by the first round and amended by the later ones, or on a
-      branch of one unpushed commit into that commit; a pushed commit takes a
-      new commit. The review command reads a head rewritten
+      `--fixup` and `--autosquash`; a round of review fixes that belongs
+      wholly to what an unpushed `HEAD` introduced is amended into `HEAD`,
+      any other round goes into the unpushed fix commit an earlier round
+      added, or becomes that fix commit on top; a pushed commit takes a new
+      commit. The review command reads a head rewritten
       that way as `git diff <last head> HEAD`.
 - [ ] The commit command compares the staged paths with its proposed list
       right before `git commit`, and after a commit the hook refused commits

@@ -90,8 +90,14 @@ about 40 passes, 2026-11-08:
 - **Price.** A full pass costs about three built-in runs and finds about
   three times as many confirmed findings: per confirmed finding the two are
   about even.
-- **Sessions.** On a team project, 84 % of 320 sessions over 40 merged tasks
-  started with a command or a block the agent had printed.
+
+**Sessions.** On a team project, over tasks merged by 2026-11-27, sessions
+a developer started in their own words fell from 1.2 a task in October to
+0.2 since mid-November, and tasks with no such start rose from 46 % to
+81 %. The share of sessions started with a command or a block the agent had
+printed, 89 % since 2026-10-01, grows with the number of continuation
+sessions as well, so it is shown beside the per-task figure, not instead of
+it.
 
 Conditions, the repeat passes on fixes and the cost of a fix round in an old
 session: [`docs/measured.md`](docs/measured.md).

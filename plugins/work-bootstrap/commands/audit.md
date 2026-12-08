@@ -115,7 +115,8 @@ does not raise it again.
    angles — each hunk and its function, what a removed line held and where
    it is restored, the callers and callees of a changed function?
    After a round of fixes, does the commit command append a `## Fix round`
-   line to the ledger, does the reconcile make an id `fixed` only when
+   line to the ledger, naming the commit the round went into, does the
+   reconcile make an id `fixed` only when
    angles B and C over the fix's lines find nothing — `open` and
    `fix-critique` otherwise, no new id — and does the handoff keep the ids a
    round left and those `disputed` out of a fix prompt until the developer's
@@ -175,8 +176,9 @@ does not raise it again.
    in a comment beside the rule — a command such as `tsc --listFilesOnly`
    or a search for imports and disk reads — rather than lean on the tool's
    `include`? Does a fix to a commit not yet pushed go into that
-   commit, do review fixes go into one fix commit that later rounds amend —
-   on a branch of one unpushed commit, into that commit — and does the
+   commit, does a round of review fixes go by the last commit — into an
+   unpushed `HEAD` when it belongs wholly to what `HEAD` introduced,
+   otherwise into one fix commit that later rounds amend — and does the
    review command read a head rewritten that way as
    `git diff <last head> HEAD`? Is a git hook running the whole gate —
    minutes per push, soon bypassed? Does lint-staged run the formatter after
