@@ -962,15 +962,18 @@ a review fix".
 
 ## 2026-12-08 · chat-language
 
-What: a chat language the project chose that is not the `language` in the
-developer's `~/.claude/settings.json` goes into `.claude/settings.local.json`
-as `"language": "<language>"`. The user's setting outranks a line in
-`AGENTS.md`; a command's argument holds only for its own session, named in
-its first message; a project's settings outrank the user's. The key is this
-developer's and applies from the next session.
+What: the chat language is the developer's, not the project's. One that
+differs from the `language` in their `~/.claude/settings.json` goes into
+`.claude/settings.local.json` as `"language": "<language>"`, from the next
+session; `AGENTS.md` and the profile name none, and a line that does is
+removed — its language written into `.claude/settings.local.json` first,
+when it is not the developer's `language`; in a team repository the commit
+that removes it tells the other developers to keep it their own way. The
+user's setting outranks a
+line in `AGENTS.md`; a command's argument holds only for its own session,
+named in its first message; a project's settings outrank the user's.
 Check: questions Q8; audit §1.
-Applies to: projects whose chat language differs from a developer's global
-`language` setting.
+Applies to: projects whose `AGENTS.md` or profile names a chat language.
 
 ## 2026-12-08 · targeted-covers-gate
 
@@ -1018,5 +1021,5 @@ rule that it changes in a change of its own, through that owner, and the
 agent says in a task's summary that it added a rule; `CODEOWNERS` gives the
 owner those paths where the platform enforces it.
 Check: checklist — "A team repository"; questions Q6; audit §6.
-Applies to: team repositories — by Q6, or more than one author of
-`AGENTS.md`.
+Applies to: team repositories — by Q6, or more than one author in
+`git log`.

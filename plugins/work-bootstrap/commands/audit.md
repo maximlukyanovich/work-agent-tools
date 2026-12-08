@@ -64,10 +64,14 @@ does not raise it again.
    mechanisms it names actually wired up? **Prose that contradicts the code is
    stale prose, and it is worse than no prose** — it looks like a source of truth
    without being one.
-   Is the chat language `AGENTS.md` names in force? When it is not the
-   `language` in `~/.claude/settings.json`, `.claude/settings.local.json`
-   carries it, by `setup`; a missing key is a finding, written on a yes —
-   the file is this developer's alone.
+   Does `AGENTS.md` or the profile name a chat language — a line in §4, a
+   `conversation` key? It is the developer's, not the project's: one other
+   than their `language` setting lives in `.claude/settings.local.json`, by
+   `setup`. Such a line is a finding; on a yes its language goes into that
+   file first, when it is not the running developer's `language`, then the
+   line is removed. In a team repository the commit that removes it tells
+   the other developers to keep the language their own way — their
+   `language` or their own `.claude/settings.local.json`.
 
 2. **Duplication.** The same rule in `AGENTS.md`, `CLAUDE.md` and a skill —
    collapse to one place plus links.
@@ -212,7 +216,7 @@ does not raise it again.
    decision? Where the formatter formats Markdown, does a wide table of the
    harness have `<!-- prettier-ignore -->` above it, and does §4 name the
    rule? In a team repository — more than one author in
-   `git log --format=%an -- AGENTS.md`, or §6 says so — does §6 name the
+   `git log --format=%an`, or §6 says so — does §6 name the
    harness's owner, how a rule there changes and that the agent names a rule
    it added in the task's summary, and does `CODEOWNERS`
    give the owner those paths where the platform enforces it? No owner named

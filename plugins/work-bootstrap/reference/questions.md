@@ -95,12 +95,14 @@ description`. Ask whether there is machine enforcement or only agreement, and
 offer the task-key check in `commit-msg` — the key taken from the branch name,
 a branch without one exempt (`templates/files.md` → Git hooks).
 
-**Q8. Languages.** Three independent answers: the language of code, identifiers,
-commits and PRs — almost always English; the language of committed
-documentation; the language the agent speaks in chat. And separately, the
-language of strings the end user sees — the single most common place a fresh
-session gets it wrong. A chat language other than the user's `language` setting
-goes into `.claude/settings.local.json` (`setup`, step 4).
+**Q8. Languages.** The project's, each answered on its own: the language of
+code, identifiers, commits and PRs — almost always English; the language of
+committed documentation; and the language of strings the end user sees — the
+single most common place a fresh session gets it wrong. Then the chat
+language, which is not the project's but the developer's running `setup`:
+one other than their `language` setting goes into
+`.claude/settings.local.json` alone (`setup`, step 4), never into `AGENTS.md`
+or the profile.
 
 **Q9. What has already gone wrong.** Which mistakes the agent or the developer
 made repeatedly here. Each answer is a candidate for a hook (if machine-checkable)

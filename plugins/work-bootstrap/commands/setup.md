@@ -81,7 +81,8 @@ The order is fixed. Steps are not reordered or skipped.
    hook reports a later id as unknown on every start, which no update cures.
    The section's `Command prefix:` is Q12's answer, and the commands are named by it.
 
-   When Q8's chat language is not the `language` in
+   The chat language is the developer's: `AGENTS.md` and the profile do not
+   name it. When Q8's chat language is not the `language` in
    `~/.claude/settings.json`, it goes into `.claude/settings.local.json` as
    `"language": "<language>"`: a project's settings outrank the user's, the
    local file is this developer's alone, and the key applies from the next
