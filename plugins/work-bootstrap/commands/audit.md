@@ -64,6 +64,10 @@ does not raise it again.
    mechanisms it names actually wired up? **Prose that contradicts the code is
    stale prose, and it is worse than no prose** — it looks like a source of truth
    without being one.
+   Is the chat language `AGENTS.md` names in force? When it is not the
+   `language` in `~/.claude/settings.json`, `.claude/settings.local.json`
+   carries it, by `setup`; a missing key is a finding, written on a yes —
+   the file is this developer's alone.
 
 2. **Duplication.** The same rule in `AGENTS.md`, `CLAUDE.md` and a skill —
    collapse to one place plus links.

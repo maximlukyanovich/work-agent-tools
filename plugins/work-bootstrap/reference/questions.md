@@ -93,7 +93,8 @@ a branch without one exempt (`templates/files.md` → Git hooks).
 commits and PRs — almost always English; the language of committed
 documentation; the language the agent speaks in chat. And separately, the
 language of strings the end user sees — the single most common place a fresh
-session gets it wrong.
+session gets it wrong. A chat language other than the user's `language` setting
+goes into `.claude/settings.local.json` (`setup`, step 4).
 
 **Q9. What has already gone wrong.** Which mistakes the agent or the developer
 made repeatedly here. Each answer is a candidate for a hook (if machine-checkable)

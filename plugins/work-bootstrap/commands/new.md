@@ -1,6 +1,6 @@
 ---
 description: Start a project in an empty folder — the stack's official generator, pinned versions, git and a remote — before setup builds its harness.
-argument-hint: '[<stack>]'
+argument-hint: '[<stack>] [<chat language>]'
 disable-model-invocation: true
 ---
 
@@ -14,6 +14,11 @@ a time. Use that path verbatim — never search the filesystem for the plugin.
 **Writes files.** Nothing is committed, created on a server or pushed without a
 yes on the current turn.
 
+**Arguments** — a stack, a chat language (`in English`), or both. A language
+given here is this session's: the first message names it, and the session
+keeps to it whatever the user's `language` setting says. Step 10 hands it on
+to `setup`, which keeps it for the sessions after this one.
+
 ## Steps
 
 1. **Check that the folder is empty.** List everything, hidden files
@@ -23,8 +28,14 @@ yes on the current turn.
    project exists: stop, and offer `/work-bootstrap:setup`, or
    `/work-bootstrap:audit` when a harness is there, as a code block.
 
-2. **Ask the stack** — `$1`, or one option per recipe in the scaffold
-   directory and "another" last.
+2. **Ask what the project is, then the stack.** First a short description —
+   purpose and audience, data and backend, content and UI (locales, themes,
+   design), hosting, constraints. From it, one round recommends the recipe —
+   one option per recipe in the scaffold directory and "another" last, unless
+   the arguments named the stack — and the rest of the stack the generator
+   does not choose: database, CMS, media, services, each with its own
+   recommendation. Only the generator's part is acted on here; the rest goes
+   to `setup` in step 10.
 
 3. **Read its recipe.** With none, ask the owner for the generator command
    and its options; never assemble one from memory.
@@ -66,7 +77,10 @@ yes on the current turn.
    separate yes, and after it the first commit's message is final.
 
 10. **End with the next step** — a block for a fresh session:
-    `/work-bootstrap:setup`.
+    `/work-bootstrap:setup`, the chat language from the arguments after it,
+    and on the lines below the brief: step 2's description and the stack
+    decisions the generator did not take. A slash command receives every line
+    of the block as its arguments.
 
 ## Hard rules
 

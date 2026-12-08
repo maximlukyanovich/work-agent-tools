@@ -959,3 +959,14 @@ Applies to: projects whose commit command places review fixes.
 Supersedes: one-commit-review-fix — "Every other branch keeps one fix commit
 on top"; fix-commit-layout — "the series' own commits are not rewritten for
 a review fix".
+
+## 2026-12-08 · chat-language
+
+What: a chat language the project chose that is not the `language` in the
+developer's `~/.claude/settings.json` goes into `.claude/settings.local.json`
+as `"language": "<language>"` — the user's setting outranks a line in
+`AGENTS.md` and a command's argument, a project's settings outrank the
+user's. The key is this developer's and applies from the next session.
+Check: questions Q8; audit §1.
+Applies to: projects whose chat language differs from a developer's global
+`language` setting.
