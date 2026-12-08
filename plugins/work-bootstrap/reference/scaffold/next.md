@@ -1,6 +1,6 @@
 # Next.js
 
-Checked 2026-10-13: `create-next-app` 16.4.0 — Next 16.4.0, React 19.3.0 —
+Checked 2026-12-08: `create-next-app` 16.5.1 — Next 16.5.1, React 19.3.1 —
 with pnpm 11.
 
 ## Scaffold
@@ -14,7 +14,7 @@ pnpm dlx create-next-app@latest . --use-pnpm --skip-install --disable-git --yes 
 - **Every option is passed.** `--yes` fills a missing one from the preferences
   an earlier run saved on this machine, and only then from the defaults — two
   machines, two different projects.
-- **The owner's questions**, 16.4.0 defaults marked:
+- **The owner's questions**, 16.5.1 defaults marked:
   - linter — `--eslint` (default) or `--biome`;
   - `--src-dir` — default off;
   - `--import-alias` — default `@/*`;
@@ -50,19 +50,26 @@ pnpm dlx create-next-app@latest . --use-pnpm --skip-install --disable-git --yes 
 
 Read by `/work-bootstrap:setup`.
 
-- **The generator writes `AGENTS.md`**, holding a block between
-  `<!-- BEGIN:nextjs-agent-rules -->` and `<!-- END:nextjs-agent-rules -->`;
-  `CLAUDE.md` is left to `setup`. Write around the block. With
-  `experimental.agentFeedback` — `--agent-feedback` — `next dev` keeps a second,
-  `nextjs-agent-feedback`, at the end of the file. A block removed comes
-  back — `next dev`, run by an agent, appends it — and the text between a
-  block's markers is Next's to rewrite
-  (`node_modules/next/dist/server/lib/generate-agent-files.js`). So both
-  blocks are committed with the work, never left changed in the tree;
+- **The generator writes `AGENTS.md`**; `CLAUDE.md` is left to `setup`. Write
+  around the blocks `next dev` keeps there, each between
+  `<!-- BEGIN:nextjs-… -->` and `<!-- END:nextjs-… -->` markers:
+  `nextjs-agent-rules`; `nextjs-agent-upgrade` while
+  `experimental.agentUpgrade` is on — `security` by default, the generator
+  writes this block; `nextjs-agent-feedback`, at the end of the file, with
+  `experimental.agentFeedback`. A block removed comes back — `next dev`, run
+  by an agent, appends it — and the text between a block's markers is Next's
+  to rewrite (`node_modules/next/dist/server/lib/generate-agent-files.js`).
+  So the blocks are committed with the work, never left changed in the tree;
   nothing is edited between the markers, and the project's own rule about
-  them goes outside. `agentFeedback: false` turns the feedback off, and the
-  next `next dev` removes its block. Nothing is sent without the form the
-  owner reviews (`node_modules/next/dist/docs/`, `agentFeedback.md`).
+  them goes outside. `false` turns either flag off, and the next `next dev`
+  removes its block. Nothing is sent without the form the owner reviews
+  (`node_modules/next/dist/docs/`, `agentFeedback.md`).
+- **An upgrade reminder stops an agent's run once.** With `agentUpgrade` on
+  and an upgrade it recommends — under `security`, an advisory against the
+  installed version — `next dev` or `next build` run by an agent stops with
+  instructions to report it; run again promptly, it goes on with a warning
+  (`agentUpgrade.md`). A gate red on that stop is rerun, and the upgrade is
+  reported to the developer, whose decision it is.
 - **`middleware.ts` is gone.** Next 16 renamed it: the file is `proxy.ts`,
   beside `app/`, and exports `proxy`. `AGENTS.md` says so once — older
   material teaches the old name.

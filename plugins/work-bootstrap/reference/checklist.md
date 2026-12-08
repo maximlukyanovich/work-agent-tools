@@ -93,9 +93,10 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       mode no git hook runs the whole gate, and lint-staged runs the formatter
       after
       the linter's fixes.
-- [ ] Every gate tool that does not read `.gitignore` ignores
-      `.claude/worktrees/**` and `docs/local/**` in its own configuration,
-      by `reference/layout.md` after `.gitignore`.
+- [ ] A gate tool whose files reach `.claude/worktrees/` or `docs/local/`
+      past `.gitignore` ignores `.claude/worktrees/**` and `docs/local/**`
+      in its own configuration, by `reference/layout.md` after `.gitignore`;
+      a tool whose own `include` stays outside them needs no line.
 - [ ] The gate is fast: one of several parts skips a part whose content is
       unchanged since its last green run — fingerprinted before and after its
       checks, recorded only when the two match — and `--all` runs everything;

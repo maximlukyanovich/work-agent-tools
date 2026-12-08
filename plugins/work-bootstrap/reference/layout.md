@@ -63,8 +63,10 @@ config walks in — `globalIgnores([".claude/worktrees/**", "docs/local/**"])`;
 Vitest walks in — `test.exclude: [...configDefaults.exclude,
 ".claude/worktrees/**", "docs/local/**"]`, since a set `exclude` replaces the
 defaults; Biome reads `.gitignore` only with `vcs.enabled` and
-`vcs.useIgnoreFile`. `tsc` (its wildcards skip dot directories), Prettier 3
-(it reads `.gitignore`) and Playwright did not walk in. Any other tool is
+`vcs.useIgnoreFile`. `tsc` walks into `docs/local/` — its wildcards skip
+only dot directories, so `.claude/worktrees/` stays out — and takes
+`"exclude": ["node_modules", "docs/local"]`. Prettier 3 (it reads
+`.gitignore`) and Playwright did not walk in. Any other tool is
 probed the same way: a file it would check, put in `.claude/worktrees/x/`.
 
 ## Two traps that cost a rewrite

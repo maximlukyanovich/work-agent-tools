@@ -982,11 +982,13 @@ Applies to: projects with `targeted checks` in the profile.
 
 ## 2026-12-08 · worktrees-outside-tools
 
-What: every gate tool that does not read `.gitignore` — ESLint with a flat
-config, Vitest, Biome without `vcs.useIgnoreFile` — ignores
-`.claude/worktrees/**` and `docs/local/**` in its own configuration
-(`reference/layout.md`, after `.gitignore`).
-Check: checklist — "Every gate tool that does not read `.gitignore`"; audit §6.
+What: every gate tool whose files reach `.claude/worktrees/` or `docs/local/`
+past `.gitignore` — ESLint with a flat config, Vitest with its default
+`include`, Biome without `vcs.useIgnoreFile`, `tsc` for `docs/local/` —
+ignores `.claude/worktrees/**` and `docs/local/**` in its own configuration
+(`reference/layout.md`, after `.gitignore`); a tool whose own `include` stays
+outside them needs no line.
+Check: checklist — "A gate tool whose files reach"; audit §6.
 Applies to: projects whose gate runs such a tool.
 
 ## 2026-12-08 · wide-tables-ignored

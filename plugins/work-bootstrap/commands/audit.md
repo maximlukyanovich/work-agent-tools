@@ -179,9 +179,10 @@ does not raise it again.
    (`prettier --file-info`: not ignored, a parser) and the linter (ESLint
    run on the file warns "File ignored" when it skips it); a file the gate
    reads that its row does not check, a `none` row included, is a finding.
-   Does every gate tool that does not read `.gitignore` ignore
-   `.claude/worktrees/**` and `docs/local/**`
-   (`${CLAUDE_PLUGIN_ROOT}/reference/layout.md`, after `.gitignore`)?
+   Does every gate tool whose files reach `.claude/worktrees/` or
+   `docs/local/` past `.gitignore` ignore them
+   (`${CLAUDE_PLUGIN_ROOT}/reference/layout.md`, after `.gitignore`)? A tool
+   whose own `include` stays outside them needs no line.
    Does a gate of several parts skip a part whose
    content is unchanged — content being everything its tool reads, imports
    and disk reads included? Does every path a part excludes name its probe
