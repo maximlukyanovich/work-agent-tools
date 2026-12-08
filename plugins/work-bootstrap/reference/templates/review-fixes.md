@@ -28,9 +28,11 @@ was not. The rule was already a saved preference.
 **The commit command records a round of review fixes in the ledger.** Once
 the round's commit exists — a call of its own, so a refused commit leaves no
 line — it appends
-`## Fix round — <date> — head <short sha> · closes <ids> · left <ids>`:
-`left` holds the ids the round took and could not close, and `left` or
-`closes` goes when it has no ids. Both come from the round's report in this
+`## Fix round — <date> — head <short sha> · fix "<subject>" · closes <ids> ·
+left <ids>`: `fix` names the subject of the fix commit the round made or
+amended, `into` in its place the series commit it was amended into; `left`
+holds the ids the round took and could not close, and `left` or `closes`
+goes when it has no ids. Both come from the round's report in this
 session; without one, `closes` holds the open ids whose anchors the commit
 answers, the reply names them, and nobody is asked. A later round that
 amends the fix commit adds its own line. No status changes here: that is the
@@ -50,8 +52,8 @@ task's six files staged, the following commit for another task swept them in,
 and the pair had to be split with `git reset --soft` before the push.
 
 **A fix to a commit not yet pushed goes into that commit; a round of review
-fixes goes by the last commit.** A bug found while the work goes on, whose cause is a
-commit no remote holds yet (`git branch -r --contains <sha>` prints
+fixes goes by the last commit.** A bug found while the work goes on, whose
+cause is a commit no remote holds yet (`git branch -r --contains <sha>` prints
 nothing), is fixed inside it:
 `git commit --amend` when it is `HEAD`, otherwise `git commit --fixup=<sha>`
 and `git rebase --autosquash <sha>~` — before git 2.44 a rebase without
@@ -62,15 +64,20 @@ conflict — a later commit changed the same lines — is aborted
 (`git rebase --abort`) and the fix becomes a new commit: a conflict resolved
 inside history the gate never sees again is how a fold breaks a commit. A
 pushed commit takes a new commit, never a force push. A round of review
-fixes goes by the last commit: one that belongs wholly to what an unpushed
-`HEAD` introduced is amended into `HEAD` — on a branch of one unpushed
+fixes goes by the last commit: one whose every finding is an unpushed
+`HEAD`'s is amended into `HEAD`, whatever files the fix edits — a finding is
+`HEAD`'s when `HEAD` wrote its anchor's lines (`git blame`), or when it is
+what `HEAD`'s change left out, such as a test; on a branch of one unpushed
 commit, every round; any other round goes into the unpushed fix commit an
 earlier round added on top of the series — amended, or folded with
 `--fixup` when it is not `HEAD` — or becomes that fix commit. The series'
 older commits are not rewritten for a review fix, nor is a round split
-between them and `HEAD`. The ledger's `Fix round` heads say which commit is
-the fix commit; a round amended into a series commit added none. A branch
-merges with its history, and "fix", then "fix the fix" tells a later reader
+between them and `HEAD`. The fix commit is the one whose subject a `Fix
+round` line names after `fix` — a fold changes its sha, not its subject, so
+a later round keeps the subject, and a fold keeps the whole message, since
+git drops a fixup's own; a round named `into` added none; no `fix` line
+means no fix commit yet; when no commit of the branch carries the subject,
+the command asks. A branch merges with its history, and "fix", then "fix the fix" tells a later reader
 nothing the corrected commit does not; the review's story is in the ledger,
 which reads a rewritten head (step 1 above). So the push waits for the
 review and its fixes, not the other way round. Observed on a live project: a

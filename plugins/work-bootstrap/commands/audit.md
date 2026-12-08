@@ -115,7 +115,8 @@ does not raise it again.
    angles — each hunk and its function, what a removed line held and where
    it is restored, the callers and callees of a changed function?
    After a round of fixes, does the commit command append a `## Fix round`
-   line to the ledger, does the reconcile make an id `fixed` only when
+   line to the ledger, naming the commit the round went into, does the
+   reconcile make an id `fixed` only when
    angles B and C over the fix's lines find nothing — `open` and
    `fix-critique` otherwise, no new id — and does the handoff keep the ids a
    round left and those `disputed` out of a fix prompt until the developer's

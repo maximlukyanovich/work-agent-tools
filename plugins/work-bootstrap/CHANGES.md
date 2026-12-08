@@ -21,8 +21,8 @@ Each entry:
 - `Applies to:` which projects — an entry that does not apply is skipped, and
   the baseline still moves past it;
 - `Supersedes:` optional — the id of an earlier entry and the part this one
-  replaces. The earlier entry stays as it is; the audit checks that part
-  against the later one.
+  replaces, or several such pairs separated by `;`. The earlier entry stays
+  as it is; the audit checks that part against the later one.
 
 ## 2026-09-30 · closing-steps
 
@@ -946,8 +946,16 @@ commits the branch has: when every fix of the round belongs to what an
 unpushed `HEAD` introduced, it is amended into `HEAD`; otherwise the unpushed
 fix commit an earlier round added takes it, or it becomes that fix commit on
 top. A round that fixes `HEAD` and an older commit at once is one fix commit.
-The project's commit and review-fix commands say so.
-Check: checklist — "A fix to a commit not yet pushed"; audit §6.
+A finding is `HEAD`'s when `HEAD` wrote its anchor's lines (`git blame`), or
+when it is what `HEAD`'s change left out, such as a test — not when the fix
+edits `HEAD`'s files. The ledger's `## Fix round` line names the fix commit's
+subject after `fix`, or a series commit's after `into`, and the fix commit is
+found by it; a later round keeps that subject. No `fix` line means no fix
+commit yet; when no commit carries the subject, the agent asks. The
+project's commit and review-fix commands say so.
+Check: checklist — "A fix to a commit not yet pushed" and the review
+ledger's `## Fix round` line; audit §6.
 Applies to: projects whose commit command places review fixes.
 Supersedes: one-commit-review-fix — "Every other branch keeps one fix commit
-on top".
+on top"; fix-commit-layout — "the series' own commits are not rewritten for
+a review fix".

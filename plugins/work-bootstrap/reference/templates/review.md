@@ -33,8 +33,9 @@ gets one of the two `deferred` places in the pass that raises it, and none
 is `open` at the merge (step 5). By default only `Trajectory` and
 `Open` are read, and the last pass section when step 5 needs its tags; pass
 sections are appended, never rewritten. After a round of fixes the commit
-command appends `## Fix round — <date> — head <sha> · closes <ids> · left
-<ids>` (`review-fixes.md`), for the handoff and step 4; it is no pass and
+command appends `## Fix round — <date> — head <sha> · fix "<subject>" ·
+closes <ids> · left <ids>` (`review-fixes.md`), for the handoff and step 4;
+it is no pass and
 changes no status. A last pass header's `next: full` (step 5) is read by
 `review_target.py`. The command
 writes the ledger itself, without asking — a ledger that waits for a human to

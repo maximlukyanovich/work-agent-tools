@@ -42,8 +42,9 @@ printing the next.
   started with a command or a block the agent had printed (since
   2026-10-01).
 - **Starts in a developer's own words, per task** (recounted 2026-11-29,
-  tasks merged by 2026-11-27). Sessions per task (median) and sessions
-  started in a developer's own words per task: October 4 and 1.24,
+  tasks merged by 2026-11-27). Sessions per task (median) and the mean
+  number of sessions started in a developer's own words per task: October
+  4 and 1.24,
   1–12 November 8 and 0.81, 13–27 November 5 and 0.19; tasks with no such
   start 19 of 41, 10 of 16, 17 of 21. The share of sessions started with a
   command or a printed block was 89 % since 2026-10-01, but it grows with
