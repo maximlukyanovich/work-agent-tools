@@ -938,3 +938,16 @@ templates — `merge.md`, "The plan's status travels with the work" and the
 closing steps, `task.md`; audit §8 and the task command's mirror check.
 Applies to: projects with a merge command and a plan document; the task
 command of every project.
+
+## 2026-12-07 · review-fix-by-head
+
+What: a round of review fixes is placed by the last commit, not by how many
+commits the branch has: when every fix of the round belongs to what an
+unpushed `HEAD` introduced, it is amended into `HEAD`; otherwise the unpushed
+fix commit an earlier round added takes it, or it becomes that fix commit on
+top. A round that fixes `HEAD` and an older commit at once is one fix commit.
+The project's commit and review-fix commands say so.
+Check: checklist — "A fix to a commit not yet pushed"; audit §6.
+Applies to: projects whose commit command places review fixes.
+Supersedes: one-commit-review-fix — "Every other branch keeps one fix commit
+on top".

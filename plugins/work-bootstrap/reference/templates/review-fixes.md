@@ -49,8 +49,8 @@ Observed on a live project: a header three characters too long left one
 task's six files staged, the following commit for another task swept them in,
 and the pair had to be split with `git reset --soft` before the push.
 
-**A fix to a commit not yet pushed goes into that commit; review fixes go
-into one fix commit, or into a lone unpushed commit.** A bug found while the work goes on, whose cause is a
+**A fix to a commit not yet pushed goes into that commit; a round of review
+fixes goes by the last commit.** A bug found while the work goes on, whose cause is a
 commit no remote holds yet (`git branch -r --contains <sha>` prints
 nothing), is fixed inside it:
 `git commit --amend` when it is `HEAD`, otherwise `git commit --fixup=<sha>`
@@ -62,12 +62,14 @@ conflict — a later commit changed the same lines — is aborted
 (`git rebase --abort`) and the fix becomes a new commit: a conflict resolved
 inside history the gate never sees again is how a fold breaks a commit. A
 pushed commit takes a new commit, never a force push. A round of review
-fixes is placed differently: the first round after a review is one new
-commit on top of the series, and every later round goes into that fix commit
-while it is unpushed — amended, or folded with `--fixup` when it is not
-`HEAD`. A branch of one commit no remote holds has no series to lay out: each
-round is amended into that commit. Otherwise the series' own commits
-are not rewritten for a review fix. A branch
+fixes goes by the last commit: one that belongs wholly to what an unpushed
+`HEAD` introduced is amended into `HEAD` — on a branch of one unpushed
+commit, every round; any other round goes into the unpushed fix commit an
+earlier round added on top of the series — amended, or folded with
+`--fixup` when it is not `HEAD` — or becomes that fix commit. The series'
+older commits are not rewritten for a review fix, nor is a round split
+between them and `HEAD`. The ledger's `Fix round` heads say which commit is
+the fix commit; a round amended into a series commit added none. A branch
 merges with its history, and "fix", then "fix the fix" tells a later reader
 nothing the corrected commit does not; the review's story is in the ledger,
 which reads a rewritten head (step 1 above). So the push waits for the
@@ -76,7 +78,9 @@ fourteen-commit branch carried five commits that only fixed its other
 commits, after six review passes; and later, spreading one round of fixes
 over four unpushed slices took blame by hunk, four reworded messages, a
 partial staging the formatter hook mangled and a rebase that stopped on a
-file every slice had touched.
+file every slice had touched; and a test for a flag the last commit had
+introduced went into a commit of its own only because the branch held three
+commits.
 
 **Fixing the findings has its own discipline**, and the review command cannot
 enforce it: the fixes are made in a fresh session from the handoff's fix
