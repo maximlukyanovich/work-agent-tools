@@ -38,6 +38,36 @@ habit is a format of output, not a duty to end on a block (`command.md`, "A
 command ends with its next step"), and it stays here rather than in a skill: it
 applies to any message, and a skill loads only for its own topic.
 
+§6 carries one more habit: a question about a decision — "is it worth…",
+"is that right?", "wouldn't … be better" — is a question, not an instruction
+to do the opposite. The agent answers on the merits: a decision that holds
+stays, with its reason; it changes only when the developer asks or the
+argument shows it wrong. It stays here for the same reason: a skill would
+load only once the agent had recognised the question, and that is what fails.
+
+In a team repository §6 names who owns the harness — `AGENTS.md`,
+`CLAUDE.md`, `.claude/`, the git hooks, the profile (Q6) — and says that a
+rule there changes in a change of its own, through that owner, never along
+with a feature; the agent that adds a rule says so in the task's summary.
+A block a framework manages in `AGENTS.md` — Next.js's `nextjs-*` — is not a
+rule: it goes with the work that changed it, and under `CODEOWNERS` that diff
+asks the owner's approval like any other.
+Observed on a live project: a second developer made most edits to
+`AGENTS.md` inside feature commits, unannounced, and the file grew to twice
+its threshold. Where the platform enforces it, `CODEOWNERS` gives those paths
+and itself to the owner: on GitHub, with the branch rule "Require review from
+Code Owners", in a private repository only on Pro, Team or Enterprise; on
+GitLab, Free makes the owners' approval optional, Premium and Ultimate can
+require it.
+
+Where the formatter formats Markdown, a wide table of the harness — the
+commands, §3's layers, the profile's `targeted checks` — has
+`<!-- prettier-ignore -->` on the line above it. Prettier aligns a table as a
+whole, so one changed cell rewrites every row and the diff hides the change
+(observed: one row, 13 changed lines); under the comment the table stays as
+written, and the rest of the file is formatted as before. §4 names the rule
+next to the formatter.
+
 A generator may have written some of these files first — `create-next-app`
 writes `AGENTS.md`, most generators a `.gitignore`. They are
 extended, never rewritten, and a block the generator marks as its own stays

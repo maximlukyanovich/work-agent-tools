@@ -1,6 +1,6 @@
 ---
 description: Set up a repository's agent harness — inventory, questions, plan, then create AGENTS.md, skills, commands, hooks, MCP and docs.
-argument-hint: '[<language>]'
+argument-hint: '[<chat language>] [<brief>]'
 ---
 
 # /work-bootstrap:setup
@@ -9,6 +9,14 @@ Create the agent harness for this repository. Stack-agnostic.
 
 **Writes files.** Nothing is created before the plan is approved, and nothing is
 committed — apart from rewording the first commit, on a yes (step 4).
+
+**Arguments** — a chat language first, then the brief `/work-bootstrap:new`
+hands over on the lines below: the project's description and the stack
+decided there. A language given here is this session's: the first message
+names it, and the session keeps to it whatever the user's `language` setting
+says, and answers the chat part of Q8. The brief answers Q1, and the stack
+decisions the generator did not take go into the plan as decided — none of
+them is asked again.
 
 ## Steps
 
@@ -59,7 +67,9 @@ The order is fixed. Steps are not reordered or skipped.
 
    Order: `AGENTS.md` first — everything else references it — then `CLAUDE.md`,
    the profile, skills, commands, agents, hooks, MCP, docs —
-   `docs/local/README.md` and the efficiency journal among them.
+   `docs/local/README.md` and the efficiency journal among them. In a team
+   repository the harness's owner from Q6 goes into §6 and `CODEOWNERS`, by
+   `${CLAUDE_PLUGIN_ROOT}/reference/templates/files.md`.
 
    The profile gets a `## Harness` section whose `Baseline:` is the id of the
    last entry in `${CLAUDE_PLUGIN_ROOT}/CHANGES.md`: the harness was built
@@ -70,6 +80,14 @@ The order is fixed. Steps are not reordered or skipped.
    a pinned clone installs the plugin from the tag, and its `SessionStart`
    hook reports a later id as unknown on every start, which no update cures.
    The section's `Command prefix:` is Q12's answer, and the commands are named by it.
+
+   The chat language is the developer's: `AGENTS.md` and the profile do not
+   name it. When Q8's chat language is not the `language` in
+   `~/.claude/settings.json`, it goes into `.claude/settings.local.json` as
+   `"language": "<language>"`: a project's settings outrank the user's, the
+   local file is this developer's alone, and the key applies from the next
+   session (probed on Claude Code 2.1.332). A line in `AGENTS.md` does not
+   win over the user's setting.
 
    The plugin set goes where Q10 put it:
    `claude plugin install <plugin>@mluk-work-agent-tools --scope project` — or

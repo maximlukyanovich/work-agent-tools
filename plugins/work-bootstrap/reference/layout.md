@@ -8,7 +8,7 @@ CLAUDE.md                     thin layer: @AGENTS.md plus Claude specifics. In g
   COMMANDS.md                 the command index — here, not in commands/ (see below)
   project-profile.md          what the shared plugins read: tracker, rates, links
   settings.json               shared settings: plugins and their marketplaces, attribution, allowed MCP, hooks. In git
-  settings.local.json         personal permissions. Gitignored
+  settings.local.json         personal permissions, the chat language. Gitignored
   commands/                   slash commands. Command files only — no README here
   agents/                     subagent definitions, e.g. the review groups. In git
   skills/                     the source of truth for skills. In git
@@ -53,6 +53,21 @@ Matching `.gitignore`:
 docs/local/*
 !docs/local/README.md
 ```
+
+**Not every gate tool reads `.gitignore`.** Claude Code puts its own
+worktrees — `claude -w`, a subagent's `isolation: worktree` — in
+`.claude/worktrees/<name>/`, inside the repository, with another branch's
+sources and build output. A tool that walks the tree past `.gitignore` checks
+them too, and the gate goes red on every branch. Probed: ESLint 9 with a flat
+config walks in — `globalIgnores([".claude/worktrees/**", "docs/local/**"])`;
+Vitest walks in — `test.exclude: [...configDefaults.exclude,
+".claude/worktrees/**", "docs/local/**"]`, since a set `exclude` replaces the
+defaults; Biome reads `.gitignore` only with `vcs.enabled` and
+`vcs.useIgnoreFile`. `tsc` walks into `docs/local/` — its wildcards skip
+only dot directories, so `.claude/worktrees/` stays out — and takes
+`"exclude": ["node_modules", "docs/local"]`. Prettier 3 (it reads
+`.gitignore`) and Playwright did not walk in. Any other tool is
+probed the same way: a file it would check, put in `.claude/worktrees/x/`.
 
 ## Two traps that cost a rewrite
 

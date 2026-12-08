@@ -959,3 +959,67 @@ Applies to: projects whose commit command places review fixes.
 Supersedes: one-commit-review-fix — "Every other branch keeps one fix commit
 on top"; fix-commit-layout — "the series' own commits are not rewritten for
 a review fix".
+
+## 2026-12-08 · chat-language
+
+What: the chat language is the developer's, not the project's. One that
+differs from the `language` in their `~/.claude/settings.json` goes into
+`.claude/settings.local.json` as `"language": "<language>"`, from the next
+session; `AGENTS.md` and the profile name none, and a line that does is
+removed — its language written into `.claude/settings.local.json` first,
+when it is not the developer's `language`; in a team repository the commit
+that removes it tells the other developers to keep it their own way. The
+user's setting outranks a
+line in `AGENTS.md`; a command's argument holds only for its own session,
+named in its first message; a project's settings outrank the user's.
+Check: questions Q8; audit §1.
+Applies to: projects whose `AGENTS.md` or profile names a chat language.
+
+## 2026-12-08 · targeted-covers-gate
+
+What: every `targeted checks` row runs on its paths every part of the gate
+that reads them, the formatter included; `none` stays only for paths no part
+reads. A row that leaves a part out lets a commit record as targeted while
+that part, run in full, is red.
+Check: checklist — "Deterministic layer"; audit §6.
+Applies to: projects with `targeted checks` in the profile.
+
+## 2026-12-08 · worktrees-outside-tools
+
+What: every gate tool whose files reach `.claude/worktrees/` or `docs/local/`
+past `.gitignore` — ESLint with a flat config, Vitest with its default
+`include`, Biome without `vcs.useIgnoreFile`, `tsc` for `docs/local/` —
+ignores `.claude/worktrees/**` and `docs/local/**` in its own configuration
+(`reference/layout.md`, after `.gitignore`); a tool whose own `include` stays
+outside them needs no line.
+Check: checklist — "A gate tool whose files reach"; audit §6.
+Applies to: projects whose gate runs such a tool.
+
+## 2026-12-08 · wide-tables-ignored
+
+What: where the formatter formats Markdown, each wide table of the harness —
+the commands, the layers, the profile's `targeted checks` — has
+`<!-- prettier-ignore -->` on the line above it, and §4 names the rule next
+to the formatter; one changed cell then changes one line of the diff.
+Check: checklist — "a wide table of the harness"; audit §6.
+Applies to: projects whose formatter formats Markdown.
+
+## 2026-12-08 · question-not-instruction
+
+What: `AGENTS.md` §6 carries a habit — a question about a decision ("is it
+worth…", "is that right?") is answered on the merits, the decision kept with
+its reason unless the developer asks for a change or the argument shows it
+wrong.
+Check: checklist — the `AGENTS.md` §6 item; audit §6.
+Applies to: every project.
+
+## 2026-12-08 · harness-owner
+
+What: a team repository names the harness's owner in `AGENTS.md` §6 —
+`AGENTS.md`, `CLAUDE.md`, `.claude/`, the git hooks, the profile — with the
+rule that it changes in a change of its own, through that owner, and the
+agent says in a task's summary that it added a rule; `CODEOWNERS` gives the
+owner those paths where the platform enforces it.
+Check: checklist — "A team repository"; questions Q6; audit §6.
+Applies to: team repositories — by Q6, or more than one author in
+`git log`.

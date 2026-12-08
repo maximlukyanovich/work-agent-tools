@@ -83,17 +83,26 @@ On `platform` with a branch exposed, `setup` names it again and offers to
 protect it. It changes the setting only on a separate yes, by a command it
 shows; without the rights it prints the step for someone who has them.
 
+Last, **whether more than one developer works here** — default: yes when
+`git log` has more than one author — and in a team repository **who owns the
+harness**: `AGENTS.md`, `CLAUDE.md`, `.claude/`, the git hooks, the profile.
+Default: the developer running `setup`. The answer goes into `AGENTS.md` §6 and, where the platform
+enforces it, `CODEOWNERS` (`templates/files.md` → AGENTS.md).
+
 **Q7. Commit convention.** Default `:gitmoji: type(scope): Subject (KEY-123)`,
 body one bullet per point, agent attribution banned. Alternative: `Topic:
 description`. Ask whether there is machine enforcement or only agreement, and
 offer the task-key check in `commit-msg` — the key taken from the branch name,
 a branch without one exempt (`templates/files.md` → Git hooks).
 
-**Q8. Languages.** Three independent answers: the language of code, identifiers,
-commits and PRs — almost always English; the language of committed
-documentation; the language the agent speaks in chat. And separately, the
-language of strings the end user sees — the single most common place a fresh
-session gets it wrong.
+**Q8. Languages.** The project's, each answered on its own: the language of
+code, identifiers, commits and PRs — almost always English; the language of
+committed documentation; and the language of strings the end user sees — the
+single most common place a fresh session gets it wrong. Then the chat
+language, which is not the project's but the developer's running `setup`:
+one other than their `language` setting goes into
+`.claude/settings.local.json` alone (`setup`, step 4), never into `AGENTS.md`
+or the profile.
 
 **Q9. What has already gone wrong.** Which mistakes the agent or the developer
 made repeatedly here. Each answer is a candidate for a hook (if machine-checkable)

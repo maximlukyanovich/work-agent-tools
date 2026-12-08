@@ -36,8 +36,10 @@ and which status means ready.
 ## Repository
 Branch chain and platform. Who deletes a merged branch on the remote —
 `delete branch: ask | merge | platform`, `ask` without the key. Languages:
-committed, user-facing, conversation. The gate command, and the targeted
-checks — a row per path class with a command that narrows. Where the full gate
+committed, user-facing — not the chat language, which is the developer's. The
+gate command, and the targeted checks — a row per path class with a command
+that narrows and runs every part of the gate that reads those paths, the
+formatter included; `none` only where no part reads them. Where the full gate
 runs — `full gate: local | ci`, `local` without the key. The hub files — those
 whose related tests are most of the suite — and the command that runs one
 area's tests by path.

@@ -72,7 +72,11 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
 - [ ] Deterministic layer: linter, formatter, types, tests, git hooks, and one
       `validate` command that runs them; the commit runs the targeted checks
       of the changed paths — a profile row per path class whose command
-      narrows, tried once — and the full gate only for a path no row covers,
+      narrows, tried once, and runs on those paths every part of the gate
+      that reads them, the formatter included; `none` only for paths no part
+      reads, or a commit the row covers records as targeted and the red part
+      (`prettier --check .` over Markdown) reaches the base — and the full
+      gate only for a path no row covers,
       which `full gate: ci` leaves to the pipeline;
       the profile records `full gate: ci` when a pipeline runs it, `local`
       without the key, and lists its `hub files`, each changed with the tests
@@ -89,6 +93,10 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       mode no git hook runs the whole gate, and lint-staged runs the formatter
       after
       the linter's fixes.
+- [ ] A gate tool whose files reach `.claude/worktrees/` or `docs/local/`
+      past `.gitignore` ignores `.claude/worktrees/**` and `docs/local/**`
+      in its own configuration, by `reference/layout.md` after `.gitignore`;
+      a tool whose own `include` stays outside them needs no line.
 - [ ] The gate is fast: one of several parts skips a part whose content is
       unchanged since its last green run — fingerprinted before and after its
       checks, recorded only when the two match — and `--all` runs everything;
@@ -230,7 +238,16 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       ignored except its README. `docs/local/efficiency-remarks.md` exists,
       and `AGENTS.md` §6 has the line that fills it, and the line on a
       prompt offered to the developer, with a worktree prompt's entering,
-      leaving and entering again.
+      leaving and entering again, and the line on a question about a
+      decision.
+- [ ] A team repository — by Q6, or more than one author in `git log` —
+      names the harness's owner in §6, with the rule that the harness
+      changes through that owner and that the agent names a rule it added in
+      the task's summary, and gives the owner its paths in `CODEOWNERS` where
+      the platform enforces it.
+- [ ] Where the formatter formats Markdown, a wide table of the harness has
+      `<!-- prettier-ignore -->` above it, and §4 names the rule next to the
+      formatter.
 - [ ] `.claude/README.md` is a map with links; the command index is in
       `.claude/COMMANDS.md`; nothing inside `commands/` is not a command.
 - [ ] `.claude/project-profile.md` exists if any shared plugin is installed.

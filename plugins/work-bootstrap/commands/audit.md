@@ -64,6 +64,14 @@ does not raise it again.
    mechanisms it names actually wired up? **Prose that contradicts the code is
    stale prose, and it is worse than no prose** — it looks like a source of truth
    without being one.
+   Does `AGENTS.md` or the profile name a chat language — a line in §4, a
+   `conversation` key? It is the developer's, not the project's: one other
+   than their `language` setting lives in `.claude/settings.local.json`, by
+   `setup`. Such a line is a finding; on a yes its language goes into that
+   file first, when it is not the running developer's `language`, then the
+   line is removed. In a team repository the commit that removes it tells
+   the other developers to keep the language their own way — their
+   `language` or their own `.claude/settings.local.json`.
 
 2. **Duplication.** The same rule in `AGENTS.md`, `CLAUDE.md` and a skill —
    collapse to one place plus links.
@@ -169,8 +177,17 @@ does not raise it again.
    In either mode, does the profile list its `hub files` — a missing list
    asked as Q3 asks it — and
    does a change to one run the tests of its areas rather than `related`?
-   Does every code path have a targeted row
-   whose command narrows, and does a gate of several parts skip a part whose
+   Does every path class have a targeted row
+   whose command narrows and runs every part of the gate that reads its
+   paths, the formatter included? On one file of each row, ask the formatter
+   (`prettier --file-info`: not ignored, a parser) and the linter (ESLint
+   run on the file warns "File ignored" when it skips it); a file the gate
+   reads that its row does not check, a `none` row included, is a finding.
+   Does every gate tool whose files reach `.claude/worktrees/` or
+   `docs/local/` past `.gitignore` ignore them
+   (`${CLAUDE_PLUGIN_ROOT}/reference/layout.md`, after `.gitignore`)? A tool
+   whose own `include` stays outside them needs no line.
+   Does a gate of several parts skip a part whose
    content is unchanged — content being everything its tool reads, imports
    and disk reads included? Does every path a part excludes name its probe
    in a comment beside the rule — a command such as `tsc --listFilesOnly`
@@ -195,7 +212,15 @@ does not raise it again.
    enters the tree and says to leave before writing to the main tree, then
    enter again, never `cd <tree> && claude`? Does `AGENTS.md` §6 carry the
    line on a prompt offered to the developer, with a worktree prompt's
-   entering, leaving and entering again?
+   entering, leaving and entering again, and the line on a question about a
+   decision? Where the formatter formats Markdown, does a wide table of the
+   harness have `<!-- prettier-ignore -->` above it, and does §4 name the
+   rule? In a team repository — more than one author in
+   `git log --format=%an`, or §6 says so — does §6 name the
+   harness's owner, how a rule there changes and that the agent names a rule
+   it added in the task's summary, and does `CODEOWNERS`
+   give the owner those paths where the platform enforces it? No owner named
+   is a finding with a question, never an edit.
 
 7. **Gaps.** Layers from the model that are absent. Absence is allowed — but it
    must be deliberate and written down, with the conditions that would fill it.
