@@ -17,6 +17,12 @@ argument-hint: '[<arg>]'
 Read-only unless stated otherwise. No implicit push, merge or issue creation;
 permission applies to the current turn only.
 
+**Arguments count from zero.** `$0` is the first, `$1` the second, and a
+position no argument fills stays in the text as written. A free-text
+argument — a name of several words, a query — is `$ARGUMENTS`: unquoted, its
+words split into positions. A placeholder is filled inside code too, so a
+command's text names one only to read it.
+
 **`model:` in a command's frontmatter** switches only the turn the command
 runs in: the session's model is back with the next prompt, and that turn
 re-reads the whole context uncached — each model has its own cache. So it

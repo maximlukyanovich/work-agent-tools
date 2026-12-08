@@ -14,6 +14,9 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
 - [ ] Every command is named `<prefix>-<verb>` with the profile's
       `Command prefix`; with `none`, no name is a built-in command or a
       bundled skill (`reference/layout.md` → Command names).
+- [ ] A command reads its first argument as `$0`, a free-text one as
+      `$ARGUMENTS` (`reference/templates/command.md` → Arguments count
+      from zero).
 - [ ] The command that starts a task, when a tracker is reachable, offers the
       opening steps — in-progress transition, assignee, parent status — as one
       question carrying the current state, and loads `kickoff` before asking
