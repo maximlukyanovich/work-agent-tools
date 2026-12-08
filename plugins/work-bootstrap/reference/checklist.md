@@ -72,7 +72,11 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
 - [ ] Deterministic layer: linter, formatter, types, tests, git hooks, and one
       `validate` command that runs them; the commit runs the targeted checks
       of the changed paths — a profile row per path class whose command
-      narrows, tried once — and the full gate only for a path no row covers,
+      narrows, tried once, and runs on those paths every part of the gate
+      that reads them, the formatter included; `none` only for paths no part
+      reads, or a commit the row covers records as targeted and the red part
+      (`prettier --check .` over Markdown) reaches the base — and the full
+      gate only for a path no row covers,
       which `full gate: ci` leaves to the pipeline;
       the profile records `full gate: ci` when a pipeline runs it, `local`
       without the key, and lists its `hub files`, each changed with the tests
@@ -89,6 +93,9 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       mode no git hook runs the whole gate, and lint-staged runs the formatter
       after
       the linter's fixes.
+- [ ] Every gate tool that does not read `.gitignore` ignores
+      `.claude/worktrees/**` and `docs/local/**` in its own configuration,
+      by `reference/layout.md` after `.gitignore`.
 - [ ] The gate is fast: one of several parts skips a part whose content is
       unchanged since its last green run — fingerprinted before and after its
       checks, recorded only when the two match — and `--all` runs everything;

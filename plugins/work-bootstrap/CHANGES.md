@@ -970,3 +970,21 @@ user's. The key is this developer's and applies from the next session.
 Check: questions Q8; audit §1.
 Applies to: projects whose chat language differs from a developer's global
 `language` setting.
+
+## 2026-12-08 · targeted-covers-gate
+
+What: every `targeted checks` row runs on its paths every part of the gate
+that reads them, the formatter included; `none` stays only for paths no part
+reads. A row that leaves a part out lets a commit record as targeted while
+that part, run in full, is red.
+Check: checklist — "Deterministic layer"; audit §6.
+Applies to: projects with `targeted checks` in the profile.
+
+## 2026-12-08 · worktrees-outside-tools
+
+What: every gate tool that does not read `.gitignore` — ESLint with a flat
+config, Vitest, Biome without `vcs.useIgnoreFile` — ignores
+`.claude/worktrees/**` and `docs/local/**` in its own configuration
+(`reference/layout.md`, after `.gitignore`).
+Check: checklist — "Every gate tool that does not read `.gitignore`"; audit §6.
+Applies to: projects whose gate runs such a tool.

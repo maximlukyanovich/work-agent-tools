@@ -173,8 +173,16 @@ does not raise it again.
    In either mode, does the profile list its `hub files` — a missing list
    asked as Q3 asks it — and
    does a change to one run the tests of its areas rather than `related`?
-   Does every code path have a targeted row
-   whose command narrows, and does a gate of several parts skip a part whose
+   Does every path class have a targeted row
+   whose command narrows and runs every part of the gate that reads its
+   paths, the formatter included? On one file of each row, ask the formatter
+   (`prettier --file-info`: not ignored, a parser) and the linter (ESLint
+   run on the file warns "File ignored" when it skips it); a file the gate
+   reads that its row does not check, a `none` row included, is a finding.
+   Does every gate tool that does not read `.gitignore` ignore
+   `.claude/worktrees/**` and `docs/local/**`
+   (`${CLAUDE_PLUGIN_ROOT}/reference/layout.md`, after `.gitignore`)?
+   Does a gate of several parts skip a part whose
    content is unchanged — content being everything its tool reads, imports
    and disk reads included? Does every path a part excludes name its probe
    in a comment beside the rule — a command such as `tsc --listFilesOnly`
