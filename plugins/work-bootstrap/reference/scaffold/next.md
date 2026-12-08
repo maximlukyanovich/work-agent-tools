@@ -52,10 +52,17 @@ Read by `/work-bootstrap:setup`.
 
 - **The generator writes `AGENTS.md`**, holding a block between
   `<!-- BEGIN:nextjs-agent-rules -->` and `<!-- END:nextjs-agent-rules -->`;
-  `CLAUDE.md` is left to `setup`. Write around the block, never remove it:
-  `next dev`, run by an agent, writes it back — appended at the end —
-  whenever it is missing
-  (`node_modules/next/dist/server/lib/generate-agent-files.js`).
+  `CLAUDE.md` is left to `setup`. Write around the block. With
+  `experimental.agentFeedback` — `--agent-feedback` — `next dev` keeps a second,
+  `nextjs-agent-feedback`, at the end of the file. A block removed comes
+  back — `next dev`, run by an agent, appends it — and the text between a
+  block's markers is Next's to rewrite
+  (`node_modules/next/dist/server/lib/generate-agent-files.js`). So both
+  blocks are committed with the work, never left changed in the tree;
+  nothing is edited between the markers, and the project's own rule about
+  them goes outside. `agentFeedback: false` turns the feedback off, and the
+  next `next dev` removes its block. Nothing is sent without the form the
+  owner reviews (`node_modules/next/dist/docs/`, `agentFeedback.md`).
 - **`middleware.ts` is gone.** Next 16 renamed it: the file is `proxy.ts`,
   beside `app/`, and exports `proxy`. `AGENTS.md` says so once — older
   material teaches the old name.
