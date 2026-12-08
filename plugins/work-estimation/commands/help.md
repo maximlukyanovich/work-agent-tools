@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Introduce this plugin. **Read-only.**
 
-Language: the conversation's, unless `$1` gives a code.
+Language: the conversation's, unless `$0` gives a code.
 
 ## Steps
 

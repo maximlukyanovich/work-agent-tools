@@ -15,10 +15,11 @@ their optimistic and pessimistic estimates, as one page in
 1. **The adapter**, by "The adapter" in the `issues` skill. One without the
    `worked` operation stops the command, by the contract.
 
-2. **A rebuild** — `$1` is a report file: keep everything it holds, fetch
-   again (step 4) and build (step 7). Every `looks dropped` and `no readiness`
-   line the build prints is a question still open, however old the issue:
-   ask them in one questionnaire, record the answers (step 6) and build again.
+2. **A rebuild** — `$ARGUMENTS` is a report file: keep everything it holds,
+   fetch again (step 4) and build (step 7). Every `looks dropped` and
+   `no readiness` line the build prints is a question still open, however old
+   the issue: ask them in one questionnaire, record the answers (step 6) and
+   build again.
 
 3. **The selection** from the argument and the conversation — assignee, label,
    epic, version, period, status, or the user's own query — turned into the
