@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Introduce this plugin. **Read-only**, changes nothing, safe at any time.
 
-Language: the conversation's, unless `$1` gives a code (`ru`, `en`, …). Not the
+Language: the conversation's, unless `$0` gives a code (`ru`, `en`, …). Not the
 profile's issue language — that is a different setting.
 
 ## Steps

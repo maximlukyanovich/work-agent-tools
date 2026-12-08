@@ -14,7 +14,7 @@ being told to.
 ## Steps
 
 1. **Collect the issue keys** from the commits in `<target>..HEAD`, target being
-   `$1` or the profile's integration branch.
+   `$0` or the profile's integration branch.
 
 2. **List them** — one line per issue, `KEY — summary` — and ask which to comment
    on: all, a subset, or none.

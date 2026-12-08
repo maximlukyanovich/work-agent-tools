@@ -16,7 +16,7 @@ can reach only one of them says so and ranks on what it has.
 
 ## Steps
 
-1. **Scope.** `$1` narrows the candidates: an epic key limits to its children,
+1. **Scope.** `$0` narrows the candidates: an epic key limits to its children,
    `mine` to issues assigned to the developer running the command, `all` to the
    whole project. Default: `mine`, falling back to `all` when nothing is
    assigned.

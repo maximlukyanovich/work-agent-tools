@@ -8,8 +8,9 @@ argument-hint: '[<scope name or estimate file>]'
 Turn a scope into a proposed tree of issues. **Nothing is created here** —
 `/work-tracker:create` does that, and only after this plan is approved.
 
-`$1` names the scope: an epic to plan, or the estimate file to read it from. Bare
-call — ask which part of the estimate to plan, listing what is available.
+`$ARGUMENTS` names the scope: an epic to plan, or the estimate file to read it
+from. Bare call — ask which part of the estimate to plan, listing what is
+available.
 
 ## Steps
 

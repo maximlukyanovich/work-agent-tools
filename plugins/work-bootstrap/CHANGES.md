@@ -1023,3 +1023,12 @@ owner those paths where the platform enforces it.
 Check: checklist — "A team repository"; questions Q6; audit §6.
 Applies to: team repositories — by Q6, or more than one author in
 `git log`.
+
+## 2026-12-08 · command-args-zero
+
+What: a project command reads its first argument as `$0` — Claude Code
+counts from zero, `$1` is the second — and a free-text argument as
+`$ARGUMENTS`; a `$1` meant as the first argument becomes `$0`.
+Check: checklist — "A command reads its first argument as `$0`".
+Applies to: projects whose `.claude/commands/` use `$N` or
+`$ARGUMENTS[N]`.
