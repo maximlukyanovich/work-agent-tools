@@ -22,7 +22,7 @@ profile's issue language — that is a different setting.
    ```
    /work-tracker:plan       propose the tree, get it approved
    /work-tracker:create     create it
-   /work-tracker:next       pick what to take next — unblocked, by what it unblocks
+   /work-tracker:next       pick what to take next — unblocked, by what it unblocks; a plan for a period
    /work-tracker:questions  collect what is still unclear on an issue
    /work-tracker:status     check whether an issue is really done
    /work-tracker:comment    post the result comment, ask for the status, offer a worklog
