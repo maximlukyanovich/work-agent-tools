@@ -262,7 +262,8 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       of them is one the catalogue marks replaced.
 - [ ] With `work-tracker`, the profile's `## Tracker` names the system on its
       `System` line and says how a processed answer is acknowledged — a
-      reaction, or ask each time.
+      reaction, or ask each time — and holds `day hours` when the working
+      day is not 8 h.
 - [ ] No harness file contains a secret, an absolute path, or a person's name.
 - [ ] The onboarding command installs, on a yes and at local scope, the
       declared plugins this checkout lacks, prints `AGENTS.md` §2's commands

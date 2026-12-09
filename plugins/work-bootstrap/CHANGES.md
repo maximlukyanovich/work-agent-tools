@@ -1032,3 +1032,11 @@ counts from zero, `$1` is the second — and a free-text argument as
 Check: checklist — "A command reads its first argument as `$0`".
 Applies to: projects whose `.claude/commands/` use `$N` or
 `$ARGUMENTS[N]`.
+
+## 2026-12-08 · day-hours
+
+What: the profile's `## Tracker` holds `day hours: <N>` when the project's
+working day is not 8 h — the budget `/work-tracker:next` plans a day or a
+week by; ask the developer, and leave the key out for 8 h.
+Check: checklist — the `## Tracker` item; questions Q4.
+Applies to: projects with `work-tracker`.
