@@ -530,6 +530,7 @@ def _worklogs(key, field):
         if not page["worklogs"]:
             break
     return [{"id": w["id"], "author": w.get("author", {}).get("displayName"),
+             "author_id": w.get("author", {}).get("accountId"),
              "date": w["started"][:10], "hours": round(w["timeSpentSeconds"] / 3600, 2),
              "text": text_of(w.get("comment") or {}).strip(), "url": worklog_url(key, w["id"])}
             for w in logs]

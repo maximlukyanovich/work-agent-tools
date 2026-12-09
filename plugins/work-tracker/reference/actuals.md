@@ -19,14 +19,16 @@ decimal.
   "assignee": "Name", "estimate": 6.0, "spent": 7.5,
   "resolution": "Done", "resolved": "2026-10-30",
   "text": "the description as plain text, task items as [x] / [ ] — on request",
-  "worklogs": [{"id": "…", "author": "Name", "date": "2026-10-29", "hours": 2.5,
-                "text": "…", "url": "…"}]
+  "worklogs": [{"id": "…", "author": "Name", "author_id": "…", "date": "2026-10-29",
+                "hours": 2.5, "text": "…", "url": "…"}]
 }]
 ```
 
 `category` is `todo`, `progress` or `done` — the tracker's status category,
 not its status name. `estimate` is the tracker's estimate field in hours;
 `spent` is the time logged on the issue itself, sub-tasks not included.
+`author_id` is the tracker's account id of a worklog's author — the one way to
+tell a developer's hours from colleagues' on the same issue.
 `parent`, `assignee`, `estimate`, `resolution` and `resolved` may be `null`; `text` and
 `worklogs` are present only when asked for.
 

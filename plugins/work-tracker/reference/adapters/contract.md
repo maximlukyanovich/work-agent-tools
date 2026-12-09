@@ -11,9 +11,9 @@ skill, "The adapter".
 | Operation | What the method gets | Called by |
 | --- | --- | --- |
 | `read` | One issue: description, acceptance criteria, comments, attachments, parent, links | `next`, `questions`, `status`, `comment` |
-| `worked` | Issues by a filter, written to a file in the form of `reference/actuals.md`: status category, estimate, time logged, resolution date; the description and the worklogs on request | `check-actuals` |
+| `worked` | Issues by a filter, written to a file in the form of `reference/actuals.md`: status category, estimate, time logged, resolution date; the description and the worklogs on request | `check-actuals`, `next` |
 | `query` | Issues by a filter in one query — the open issues of a scope with status, assignee, estimate, remaining time, links and parent, and the issues they link to; issues by a name | `next`, `plan` |
-| `vocabulary` | Issue types, labels, link types and statuses, as the instance has them | `create`, the first run |
+| `vocabulary` | Issue types, labels, link types and statuses, as the instance has them | `create`, `next`, the first run |
 | `create tree` | A tree from nodes, parents first, references between them resolved and linked, and a dry run that writes nothing | `create` |
 | `describe` | Replace a description; resolve its references | `comment`, `issues` "Description" |
 | `comment` | New, edit, reply in a thread, read a thread, a link to a comment | `comment`, the waiting list |
@@ -21,7 +21,7 @@ skill, "The adapter".
 | `transition` | Move to a status by its name | `comment` |
 | `estimate` | Set the estimate, and the remaining time with it | `create`, `issues` "Estimates" |
 | `worklog` | Log time with a sentence | `comment` |
-| `assign`, `release` | The assignee; the version and the priority | `create` |
+| `assign`, `release` | The assignee, and the account id of the developer running the command; the version and the priority | `create`, `next` |
 | `flag` | Mark a blocker from outside the team | `issues` "Links" |
 | `react` | Acknowledge an answer under it | the waiting list |
 

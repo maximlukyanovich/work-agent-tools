@@ -188,7 +188,7 @@ class WorkedTest(JiraTest):
         self.assertEqual([i["key"] for i in jira.worked("x")], ["PROJ-7", "PROJ-8"])
 
     def test_text_and_worklogs(self):
-        log = lambda i: {"id": str(i), "author": {"displayName": "Dev"}, "started": "2026-10-29T09:00:00.000+0300",
+        log = lambda i: {"id": str(i), "author": {"accountId": "a-1", "displayName": "Dev"}, "started": "2026-10-29T09:00:00.000+0300",
                          "timeSpentSeconds": 5400, "comment": {"type": "doc", "content": [
                              {"type": "paragraph", "content": [{"type": "text", "text": f"log {i}"}]}]}}
         fields = ("summary,status,issuetype,labels,parent,assignee,timeoriginalestimate,timespent,"
@@ -206,7 +206,8 @@ class WorkedTest(JiraTest):
         [item] = jira.worked("x", text=True, worklogs=True)
         self.assertEqual(item["text"], "Optimistic: 6 h\n[x] a\n[ ] b")
         self.assertEqual([w["id"] for w in item["worklogs"]], [str(i) for i in range(21)])
-        self.assertEqual(item["worklogs"][20], {"id": "20", "author": "Dev", "date": "2026-10-29", "hours": 1.5,
+        self.assertEqual(item["worklogs"][20], {"id": "20", "author": "Dev", "author_id": "a-1",
+                                                "date": "2026-10-29", "hours": 1.5,
                                                 "text": "log 20", "url": BASE + "/browse/PROJ-7?focusedWorklogId=20"})
 
 
