@@ -1,14 +1,14 @@
 ---
-description: Recommend the next issue to take — unblocked work first, ordered by what it unblocks, the repository's roadmap and size. Read-only in the tracker.
-argument-hint: '[<KEY-N epic> | mine | all]'
+description: Recommend the next issue to take — unblocked work first, ordered by what it unblocks, the repository's roadmap and size; with a period, a plan for it. Read-only in the tracker.
+argument-hint: '[<KEY-N epic> | mine | all] [day | week | <N>h | <plan request>]'
 ---
 
 # /work-tracker:next
 
 Answer one question: **what should I pick up next?** The answer is one
 recommended issue with the reason, then the ranked alternatives, then what is
-blocked and on what. **Read-only** in the tracker — nothing is moved, assigned
-or commented.
+blocked and on what — or, given a period, a plan of several issues for it.
+**Read-only** in the tracker — nothing is moved, assigned or commented.
 
 The tracker knows statuses and links; the repository knows the roadmap and the
 blockers nobody has put into the tracker. The recommendation needs both, so a run that
@@ -16,10 +16,24 @@ can reach only one of them says so and ranks on what it has.
 
 ## Steps
 
-1. **Scope.** `$0` narrows the candidates: an epic key limits to its children,
-   `mine` to issues assigned to the developer running the command, `all` to the
-   whole project. Default: `mine`, falling back to `all` when nothing is
-   assigned.
+1. **Scope.** The arguments are `$ARGUMENTS`. A first word that is an epic
+   key, `mine` or `all` narrows the candidates: an epic key limits to its
+   children, `mine` to issues assigned to the developer running the command,
+   `all` to the whole project. Default: `mine`, falling back to `all` when
+   nothing is assigned.
+   **A period** — `day`, `week`, `<N>h`, or words asking for a plan of a span
+   ("for today", "the bugs and the nearest task"), after the scope or in its
+   place — turns the report into a plan (step 6). Its budget: `<N>h` as
+   given; a day is `day hours` from the profile's `## Tracker`, 8 without
+   the key, less what the developer logged today, when the tracker tracks
+   time — the adapter's `worked` with worklogs over the issues they logged
+   on today across the project, not the scope, since the hour buckets step 2
+   drops hold the meetings; the answer goes to
+   `docs/local/actuals/today.issues.json`, and only the worklogs dated
+   today whose `author_id` is the developer's account id — the adapter's
+   `assign` reads it — count. A week is five times `day hours`, less
+   today's once. Hours the developer names outrank both; a request to plan
+   a list of issues that names no hours is asked before the report.
 
 2. **Read the tracker**, through the adapter the profile names (`issues`, "The adapter"). Every open issue in scope — status, assignee, estimate,
    remaining time, issue links, parent — and every issue it links to, since a
@@ -62,7 +76,8 @@ can reach only one of them says so and ranks on what it has.
    - **Design approved**, for an issue built from screens: by the design's
      per-screen statuses the profile's `## Sources of truth` names, or a
      designer's word in the decisions file, quoted with its date and the
-     design's version. Neither, for the recommended candidate: ask the
+     design's version. Neither, for the recommended candidate — with a
+     period, for each issue the plan takes, in one question: ask the
      developer before the report and record the answer there — where the
      statuses are kept, or the quote. Every other candidate carries «design
      not confirmed: <screens>» in its line.
@@ -99,10 +114,28 @@ can reach only one of them says so and ranks on what it has.
      that — pulling the mock half of a blocked task forward, say. A decision
      is named as one, not ranked as work.
 
-7. **End with the prompt that starts it**, in a code block, ready to paste
-   into a fresh session: the project's start command for the recommended
-   issue (`/my-task KEY` or the name the project gave it), then one or two lines on
-   what to read first — where the contract and the decisions for it are
+   **With a period**, a **Plan** takes the place of Recommended and Also
+   ready; Blocked and Housekeeping stay. Bugs and change requests form their
+   own group, those testing returned first — by a reopen status in the
+   tracker's `vocabulary` or a tester's comment on the issue (`read`).
+   Each line:
+   the issue, its hours — the remaining time; past the optimistic estimate,
+   what is left to the ceiling (`issues`, "Estimates"); none — «no
+   estimate», and a guess marked as one — whether it is unblocked, whether
+   it closes within the period, and a drift this run saw between its
+   description and its sources. The hours add up within the budget,
+   and the plan says which issues run in parallel and which in sequence, and
+   why: issues whose files do not overlap run in parallel, neighbouring ones
+   in sequence; one working tree has one writer — one stream in the main
+   tree, each other in its own worktree.
+
+7. **End with the prompt that starts it** — with a period, one block per
+   planned issue — in a code block, ready to paste into a fresh session:
+   the project's start command for the recommended issue (`/my-task KEY` or
+   the name the project gave it) — for a stream past the main tree's, with
+   its `worktree` argument (`/my-task KEY worktree`), so sessions started
+   at once do not share a tree — then one or two lines on what to read
+   first — where the contract and the decisions for it are
    recorded, the design screen, a related housekeeping item worth doing on
    the same branch. Only pointers that this run found; nothing to be
    looked up later.
@@ -116,6 +149,8 @@ can reach only one of them says so and ranks on what it has.
   issue with no `Blocks` link, no named dependency in its text and no roadmap
   mention is "unranked on dependencies", not "unblocked".
 - **Estimates are the tracker's.** Never re-estimate here; `work-estimation` is
-  for that.
-- **One recommendation, stated as one.** A list of five "you could" is the
-  question handed back.
+  for that. A guess for a plan is marked as one and never written to the
+  tracker.
+- **One recommendation, stated as one** — without a period. A list of five
+  "you could" is the question handed back; a plan answers a period with an
+  order and hours, not with options.

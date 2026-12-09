@@ -23,7 +23,7 @@ Other scopes and updating: [`docs/updates.md`](../../docs/updates.md).
 | --- | --- |
 | `/work-tracker:plan` | Proposes a hierarchy and a description shape for the scope at hand, then waits for approval. |
 | `/work-tracker:create` | Creates epics and issues from an approved plan. |
-| `/work-tracker:next` | Recommends the next issue to take: unblocked first, ordered by what it unblocks, the roadmap and size. Read-only in the tracker. |
+| `/work-tracker:next` | Recommends the next issue to take: unblocked first, ordered by what it unblocks, the roadmap and size; with a period (`day`, `week`, `<N>h`), a plan of several issues within its hours. Read-only in the tracker. |
 | `/work-tracker:questions` | Open questions on an issue — from the tracker, the design and the branch state. |
 | `/work-tracker:status` | Checks whether an issue is actually done. Read-only. |
 | `/work-tracker:comment` | Drafts and posts a result comment on the issues a branch touched, asks for their status; offers a worklog afterwards. |

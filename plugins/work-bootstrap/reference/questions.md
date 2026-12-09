@@ -41,7 +41,8 @@ tracker-conventions skill exists, and which MCP is configured. With a tracker,
 also: the profile's `## Tracker` names it on its `System` line, and how an
 answer the agent has acted on is acknowledged — a fixed reaction (offer ✅,
 "check mark button") or ask each time whether to react or to reply
-(`work-tracker`, its waiting list of questions).
+(`work-tracker`, its waiting list of questions); and the working day, when it
+is not 8 h — `day hours`, the budget of `/work-tracker:next`'s plan.
 
 **Q5. Source of design** — only if the repository has UI. A handoff bundle,
 Figma, screenshots plus prose, or none. Affects design-reading skills, the
