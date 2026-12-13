@@ -1050,5 +1050,5 @@ amend rewrites the message body for the commit as it now stands instead of
 adding a bullet per round; and the testing skill's fix round writes into a
 techdebt row only what it checked of the mechanism against the code or a
 probe.
-Check: checklist — the review ledger item; audit §6.
+Check: checklist — the review ledger item; audit §5.
 Applies to: projects with a review command and its ledger.
