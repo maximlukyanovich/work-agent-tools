@@ -1040,3 +1040,15 @@ working day is not 8 h — the budget `/work-tracker:next` plans a day or a
 week by; ask the developer, and leave the key out for 8 h.
 Check: checklist — the `## Tracker` item; questions Q4.
 Applies to: projects with `work-tracker`.
+
+## 2026-12-13 · fix-round-records
+
+What: the project's commit command appends a `## Fix round` line for a
+round that changed nothing as well — `HEAD` as the head, no `fix` or
+`into` — so the handoff keeps its `left` ids out of the next fix prompt; an
+amend rewrites the message body for the commit as it now stands instead of
+adding a bullet per round; and the testing skill's fix round writes into a
+techdebt row only what it checked of the mechanism against the code or a
+probe.
+Check: checklist — the review ledger item; audit §6.
+Applies to: projects with a review command and its ledger.
