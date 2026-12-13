@@ -12,7 +12,12 @@ carries these rules; they are where a review finds drift.
   designer, in the result comment's "for the designer to confirm" block.
 - **Nothing the design does not draw is invented** — a control, a state, a
   piece of copy. It becomes a question; a placeholder is tolerated only while
-  the question is open and only if the task report names it.
+  the question is open and only if the task report names it. So is what
+  the mock drew short: for each field filled from outside — a feed, the
+  backend, the user — and each data state, the plan asks what the design
+  does with a long value without spaces, a missing value, an unknown state
+  (a total not counted yet); what the design's rules leave open goes to the
+  designer before the code, not after a QA round.
 - **Know which copy is the source.** A design export can carry the same
   component twice — the files the screens import and an older bundled copy.
   Before reading, establish which one the rendered screens actually use, and
@@ -45,8 +50,8 @@ carries these rules; they are where a review finds drift.
   names run six lines, prices carry two currencies, lists come empty or long,
   and the layout gets a narrower width than the mock. Lay out for that within
   the design's rules — clamp what can grow, keeping the full text reachable;
-  wrap what must wrap; check the narrow widths. This is the team's to solve,
-  not a question for every case, and it is work the design did not contain:
+  wrap what must wrap; check the narrow widths. Where the rules settle it,
+  this is the team's to solve, not a question for every case, and it is work the design did not contain:
   the result comment names it, so it counts toward time over the optimistic
   estimate.
 - **The task report lists deviations from the screen**, one row each: the

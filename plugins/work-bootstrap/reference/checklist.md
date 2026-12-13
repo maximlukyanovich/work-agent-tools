@@ -64,7 +64,8 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       and no branch of the chain but the last is exposed to it; with `work-tracker`, a posted question goes on the waiting list
       and an answered one is closed there.
 - [ ] With a design source: the component skill extends the scale for an
-      off-scale value, invents nothing the design does not draw, carries
+      off-scale value, invents nothing the design does not draw (the
+      long, missing and unknown values of outside data asked in the plan), carries
       every interactive state and the design's global CSS over from the
       source, shows something wherever anything loads, lays out for real content rather than the mock's, and asks for a deviation table
       in the task report; a layout-measuring script runs in

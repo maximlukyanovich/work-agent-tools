@@ -18,14 +18,19 @@ it blocks.
   question costs a task that cannot be closed.
 - **Check one thread, not the tracker.** The file is a reminder, not the
   truth — a reply can land unrecorded. When a decision rests on a question —
-  closing the issue, starting work it blocks — read that open line's thread,
-  one call each; closed lines are skipped. A sweep across every issue with an
+  the plan, each slice, the merge, closing the issue, starting work it
+  blocks — read that open line's thread, one call each; closed lines are
+  skipped. An answer read becomes a row of the plan's decisions table with
+  its link, or a departure put to the developer as a question; one that came
+  after the plan and that the code does not follow is named before the
+  merge, not after. A sweep across every issue with an
   open question is long and costly: offer it, and run it only on a yes. The
   tracker's notification feed is no shortcut where the adapter says so.
 - **A question closes on an answer or a decision** — a reply in its thread, an
   answer the developer relays, or the question dropped. Mark the line with the
   date and where the answer is, and copy the decision into the decisions file
-  ("Decisions already made"). A dropped question is said so in its thread,
+  ("Decisions already made") — the line closes with its decision, never
+  before it. A dropped question is said so in its thread,
   so the person asked stops working on it.
 - **A processed answer is acknowledged where it was given.** Once a reply has
   been acted on — in the code, the plan or a new question — its author sees

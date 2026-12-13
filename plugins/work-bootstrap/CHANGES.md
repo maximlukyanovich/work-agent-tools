@@ -1052,3 +1052,13 @@ techdebt row only what it checked of the mechanism against the code or a
 probe.
 Check: checklist — the review ledger item; audit §5.
 Applies to: projects with a review command and its ledger.
+
+## 2026-12-13 · plan-proof-handoff
+
+What: the component skill's rule against inventing what the design does
+not draw covers the values the mock drew short — for each field filled from
+outside and each data state the plan asks what the design does with a long
+value without spaces, a missing value, an unknown state, and what the
+design's rules leave open goes to the designer before the code.
+Check: checklist — the design-source item; audit §11.
+Applies to: projects with a design source.
