@@ -4,10 +4,10 @@
 A pull request that moves text — a rule split out to a reference file, a section folded into a
 template — can lose a paragraph on the way, and neither the gate, the tests, the evals nor a review
 of the diff compares what was removed with where it went. This script does: every sentence of a
-plugin text the merge base had and the head's version of that file lacks is looked up, as a whole
-sentence, in every tracked *.md of the head's tree, and only those found nowhere are printed — each
-with the closest sentence of a changed file when one is similar enough, so "rewritten" reads apart
-from "lost".
+plugin text the old side had — the merge base, or the ref --from names — and the head's version of
+that file lacks is looked up, as a whole sentence, in every tracked *.md of the head's tree, and
+only those found nowhere are printed — each with the closest sentence of a changed file when one is
+similar enough, so "rewritten" reads apart from "lost".
 
 Text is compared normalised: whitespace and hard wraps collapsed, Markdown emphasis, code ticks,
 link targets, list, heading and quote markers dropped, case folded. A line inside a fenced block is
@@ -21,6 +21,9 @@ Kept identical in work-agent-tools and agent-tools.
 
 Run: git fetch origin main && python3 scripts/text_moves.py [--base <ref>] [--head <ref>]
      (default origin/main and HEAD; the old side is their merge base)
+     python3 scripts/text_moves.py --from <ref> [--head <ref>]
+     (the old side is <ref> itself: a round of review fixes amended into a commit reads from the
+     head the last pass reviewed, and its list holds the round's removals alone)
 """
 
 import argparse
@@ -119,16 +122,20 @@ def sentences(text):
 
 def main():
     parser = argparse.ArgumentParser(description="Text-move check; see the module docstring.")
-    parser.add_argument("--base", default="origin/main", help="the ref the branch forks from (default origin/main)")
+    side = parser.add_mutually_exclusive_group()
+    side.add_argument("--base", default="origin/main", help="the ref the branch forks from (default origin/main)")
+    side.add_argument("--from", dest="since", metavar="REF",
+                      help="the old side itself, not a merge base: the head a review pass last read")
     parser.add_argument("--head", default="HEAD", help="the ref whose tree is searched (default HEAD)")
     args = parser.parse_args()
 
-    for ref in (args.base, args.head):
+    for ref in (args.since or args.base, args.head):
         if subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
                           capture_output=True).returncode:
             print(f"text_moves: no such ref: {ref}", file=sys.stderr)
             sys.exit(2)
-    old = git("merge-base", args.base, args.head).strip()
+    old = git("rev-parse", f"{args.since}^{{commit}}") if args.since else git("merge-base", args.base, args.head)
+    old = old.strip()
 
     def show(ref, path):
         return git("show", f"{ref}:{path}")

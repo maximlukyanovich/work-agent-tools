@@ -187,7 +187,12 @@ attaches the output of `python3 scripts/text_moves.py` (`--base` as for the
 gate): the removed sentences that no tracked `*.md` holds whole any more, each
 with its closest rewrite when one is similar. It warns and never fails, since
 a removal can be the point; the body says which lines are rewritten and which
-are dropped on purpose.
+are dropped on purpose. A round of review fixes that edits plugin prose runs
+it too, once its commit exists and before the next pass, with
+`--from <the head the last pass reviewed>`: the list is then the round's own
+removals, an amend included. Each sentence listed is looked up in the twin in
+`agent-tools` (`work-bootstrap` ↔ `mluk-repo`); a qualifier the twin still
+holds is restored, or the round's report says why it goes.
 
 **A pull request names its review.** When the branch is ready, the agent says
 whether it needs a review before the merge and which kind —

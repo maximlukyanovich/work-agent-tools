@@ -157,7 +157,9 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       function, what a removed line held and where it is restored, the
       callers and callees of a changed function. After a round of fixes the
       commit command appends a `## Fix round` line — its head, the subject
-      of the commit it went into, the ids it closes and those it left; the
+      of the commit it went into, the ids it closes and those it left; a
+      round that changed nothing gets one too, on `HEAD`, naming no commit;
+      the
       reconcile makes an id `fixed` only when its
       defect is gone at its anchor and angles B and C over the fix's lines
       find nothing — `open`, tagged `fix-critique`, with no new id otherwise

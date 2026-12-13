@@ -123,6 +123,29 @@ class TextMovesTest(unittest.TestCase):
         self.assertIn("plugins/p/reference/größe.md:1  a file with an umlaut in its name is read like any other",
                       result.stdout)
 
+    def test_from_reads_a_fix_round_amended_into_the_commit(self):
+        # The series commit drops DROPPED; a fix round amends it and drops REWORDED as well. From
+        # the head the last pass reviewed, only the round's removal is listed; --base would list both.
+        self.write("plugins/p/commands/review.md",
+                   f"{KEPT} {MOVED}\n{TO_AGENTS}\n\n- {REWORDED}\n")
+        self.commit("series")
+        reviewed = run(self.repo, "git", "rev-parse", "HEAD").stdout.strip()
+        self.write("plugins/p/commands/review.md", f"{KEPT} {MOVED}\n{TO_AGENTS}\n")
+        run(self.repo, "git", "commit", "-q", "-a", "--amend", "--no-edit")
+
+        result = subprocess.run([sys.executable, str(SCRIPT), "--from", reviewed],
+                                cwd=self.repo, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"Text moves {reviewed[:7]}..HEAD: 1 sentence(s) left their plugin text, "
+                      "0 found elsewhere, 1 not found.", result.stdout)
+        self.assertIn("review.md:4  " + REWORDED.lower().rstrip("."), result.stdout)
+        self.assertIn("2 sentence(s) left", self.check().stdout)
+
+    def test_from_and_base_together_stop(self):
+        result = self.check("--from", "main")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("not allowed with argument", result.stderr)
+
     def test_a_missing_ref_stops(self):
         result = self.check("--head", "no-such-branch")
         self.assertEqual(result.returncode, 2)

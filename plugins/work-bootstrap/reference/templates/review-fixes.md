@@ -36,9 +36,12 @@ goes when it has no ids. Both come from the round's report in this
 session; without one, `closes` holds the open ids whose anchors the commit
 answers, the reply names them, and nobody is asked. A later round that
 amends the fix commit adds its own line. No status changes here: that is the
-next review's, in its reconcile step. The handoff reads the line, so a
-round's commit hands over the review rather than another fix prompt for the
-same ids.
+next review's, in its reconcile step. A round that changed nothing — every
+finding it took waits on something — comes to the commit command as well,
+which finds the tree clean and appends the line with `HEAD` as the head and
+neither `fix` nor `into`. The handoff reads the line, so a round's commit
+hands over the review rather than another fix prompt for the same ids, and
+an empty round keeps its `left` ids out of the next one.
 
 **A commit the hook refuses leaves its paths staged.** A `commit-msg` hook
 that turns the message down — a header over the length limit, a missing task
@@ -59,7 +62,9 @@ nothing), is fixed inside it:
 and `git rebase --autosquash <sha>~` — before git 2.44 a rebase without
 `-i` ignores `--autosquash` and says nothing, so there it is
 `GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash <sha>~`. The message is
-reworded when the fix changes what it says. A rebase that stops on a
+reworded when the fix changes what it says — the body rewritten for the
+commit as it now stands, not extended by a bullet per round, since an
+earlier round's bullet can contradict the text a later round changed. A rebase that stops on a
 conflict — a later commit changed the same lines — is aborted
 (`git rebase --abort`) and the fix becomes a new commit: a conflict resolved
 inside history the gate never sees again is how a fold breaks a commit. A
@@ -73,11 +78,11 @@ earlier round added on top of the series — amended, or folded with
 `--fixup` when it is not `HEAD` — or becomes that fix commit. The series'
 older commits are not rewritten for a review fix, nor is a round split
 between them and `HEAD`. The fix commit is the one whose subject a `Fix
-round` line names after `fix` — a fold changes its sha, not its subject, so
-a later round keeps the subject, and a fold keeps the whole message, since
-git drops a fixup's own; a round named `into` added none; no `fix` line
-means no fix commit yet; when no commit of the branch carries the subject,
-the command asks. A branch merges with its history, and "fix", then "fix the fix" tells a later reader
+round` line names after `fix` — the line is the commit command's, above; a
+fold changes its sha, not its subject, so a later round keeps the subject,
+and a fold keeps the whole message, since git drops a fixup's own; no `fix`
+line means no fix commit yet; when no commit of the branch carries the
+subject, the command asks. A branch merges with its history, and "fix", then "fix the fix" tells a later reader
 nothing the corrected commit does not; the review's story is in the ledger,
 which reads a rewritten head (step 1 above). So the push waits for the
 review and its fixes, not the other way round. Observed on a live project: a
@@ -139,10 +144,14 @@ which carries the round:
 - **the proof handed back** before the commit is asked for, and shown by the
   commit command: one row per finding, or per transition of a state edit —
   the test (red on the old code where the rule asks for it) or the live
-  check;
+  check; a round that changed nothing goes to the commit command too, for
+  its ledger line;
 - **the techdebt places written** with the fixes — each finding the review
   placed in techdebt becomes its row (what breaks, who sees it, the
-  priority, the id), in the round's commit when the file is in git.
+  priority, the id), in the round's commit when the file is in git. What a
+  row says of the mechanism — which file a step reads, what a variable turns
+  on, how many tests fail and under which configuration — is checked
+  against the code or a probe first; a claim not checked is left out.
 
 Observed on a live project: pass 2 found two new `major`s, both in states
 the pass-1 fixes had touched and not enumerated, and both untested — the
