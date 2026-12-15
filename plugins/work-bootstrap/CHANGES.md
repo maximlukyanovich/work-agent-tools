@@ -1059,6 +1059,12 @@ What: the component skill's rule against inventing what the design does
 not draw covers the values the mock drew short — for each field filled from
 outside and each data state the plan asks what the design does with a long
 value without spaces, a missing value, an unknown state, and what the
-design's rules leave open goes to the designer before the code.
-Check: checklist — the design-source item; audit §11.
-Applies to: projects with a design source.
+design's rules leave open goes to the designer before the code. The
+testing skill records a check through an imitation — an emulator, a mocked
+device, an event dispatched by code — as an imitation, never as live, and
+leaves the real device's path to a person; a guard over a whole class of
+entries is proved by walking the framework's registry, both ways, and goes
+red once without the guard.
+Check: checklist — the design-source item, audit §11; the testing skill
+item, audit §5.
+Applies to: projects with a design source; projects with a testing skill.

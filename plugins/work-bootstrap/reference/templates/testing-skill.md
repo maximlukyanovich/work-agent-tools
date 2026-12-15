@@ -20,12 +20,24 @@ the review's `test` lens all read, so it is written once:
   touch). The last class holds on one condition, on any screen: the break
   costs data, access, a merge or a payment, or leaves the user stuck; a
   break of the look alone is outside it. Any other behaviour is checked
-  live, and the check is recorded.
+  live, and the check is recorded. A check through an imitation — an
+  emulator, a mocked device, an event dispatched by code (an emulated touch,
+  a selection set by script) — is recorded as an imitation, never as live;
+  the real device's path goes to the developer as an "on a device" line of
+  what needs a person.
 - **What a test asserts** — the decision: the request sent, the handler
   called, the code or the status returned, a guarding attribute (`inert`,
   `form=`); not a class, the layout or a text, and not what a mock was told
   to return. Markup that assembles the next request is a decision, not the
   look.
+- **A guard over a whole class of entries** — every view that writes, every
+  row page, every list action — is proved by walking the framework's
+  registry (the routes, the registered admin pages): the test first asserts
+  that it found the known entries and a non-empty set, then checks each both
+  ways — closed in the forbidden state, open in the allowed one — so a new
+  entry without the guard fails it by itself. Its set is collected by the
+  test, so it may pass by coincidence: it is run once without the guard and
+  goes red there.
 - **An existing test** — an audit removes one that proves nothing, and one
   whose break the live check of the change itself would show, a break of
   the look alone among them. A test of a break that happens silently, or

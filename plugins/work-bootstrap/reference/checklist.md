@@ -221,7 +221,10 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       → proof table that the commit command shows before it asks.
 - [ ] The testing skill proves by risk: the risk classes, a costly break
       where nobody looks among them with its condition; a test asserts the
-      decision, not the look or a mock's answer; an audit removes a test that
+      decision, not the look or a mock's answer; a check through an
+      imitation is recorded as one, the real device's path left to a
+      person; a guard over a whole class of entries walks the framework's
+      registry and goes red without the guard; an audit removes a test that
       proves nothing or whose break the change's live check shows, and keeps
       one for a silent break; a test of a code convention is left to the
       convention. The review's `test` lens grades by it — a missing test, a

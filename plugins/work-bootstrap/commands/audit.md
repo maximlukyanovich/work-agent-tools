@@ -111,8 +111,9 @@ does not raise it again.
    ids or techdebt rows are left, the merge command only without them —
    through `/work-bootstrap:handoff`, rather than a report to paste back?
    Does the testing skill hold proof by risk whole — the costly break where
-   nobody looks with its condition, what a test asserts, which existing tests
-   stay, tests of code conventions — and does the review's `test` lens grade
+   nobody looks with its condition, what a test asserts, a check through an
+   imitation recorded as one, a guard over a class of entries walking the
+   registry, which existing tests stay, tests of code conventions — and does the review's `test` lens grade
    by it, a removed guard and a false claim of coverage `major`?
    Does the rubric ask the four questions — pairs that must agree, a new
    path doing all the old one did, empty against unset and a repeat, new
