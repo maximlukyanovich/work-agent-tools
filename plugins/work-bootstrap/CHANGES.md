@@ -1074,7 +1074,9 @@ idempotent as an unknown outcome — the screen drops the earlier result and
 rereads the state, and says "offline" only when the request surely never left.
 The plan's status lists each setting a change needs set by hand outside the
 code, with its environment, until the developer says it is set; the merge
-command's closing question asks about the open ones, and the handoff carries
+command asks about the open ones with the status edit before the push —
+offered for them even when the rows already hold their new statuses — or
+in its closing question for a plan kept outside git, and the handoff carries
 them into the next prompt.
 Check: checklist — the design-source item, audit §11; the testing skill, the
 fix-round and the review-ledger items, audit §5; the merge item, audit §8.

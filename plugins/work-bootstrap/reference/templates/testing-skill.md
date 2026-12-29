@@ -23,8 +23,8 @@ the review's `test` lens all read, so it is written once:
   live, and the check is recorded. A check through an imitation — an
   emulator, a mocked device, an event dispatched by code (an emulated touch,
   a selection set by script) — is recorded as an imitation, never as live;
-  the real device's path goes to the developer as an "on a device" line of
-  what needs a person.
+  the real device's path is handed to the developer as a check to run on a
+  device, in the proof shown before the commit.
 - **What a test asserts** — the decision: the request sent, the handler
   called, the code or the status returned, a guarding attribute (`inert`,
   `form=`); not a class, the layout or a text, and not what a mock was told

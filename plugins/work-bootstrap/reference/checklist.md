@@ -53,11 +53,13 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       errors visible, only `success` green; the review reads its head the
       same way.
 - [ ] Any command that merges offers a plan document tracked in git, unless
-      the rows the merge moves already hold their new statuses, its status edit as a
+      the rows the merge moves already hold their new statuses and no setting
+      set by hand is open, its status edit as a
       commit before the push — the status the row holds once merged, a row
-      the work unblocked moved with it — and ends by offering the
+      the work unblocked moved with it, the open settings set by hand asked
+      about — and ends by offering the
       closing steps — result comment, worklog, the status of a plan kept
-      outside git, the settings left to set by hand, branch deletion, anything raised for another team —
+      outside git and the settings set by hand that plan holds open, branch deletion, anything raised for another team —
       as one question carrying the current state, and deletes the remote
       branch as the profile's `delete branch` says — `ask` (the default)
       merges without deleting; with `platform`, the platform's setting is on
@@ -217,8 +219,8 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       only for a test that may pass by coincidence; every state the fix
       touches; a transition table before any edit to state — with rows for
       the frame closed, reopened or remounted while a call is in flight; one
-      read of the round's diff for side effects, and for files, functions
-      and numbers its text names that the tree does not hold; the techdebt
+      read of the round's diff for side effects, and for files, functions,
+      flags and numbers its text names that the tree does not hold; the techdebt
       rows the review placed, written with the fixes; and a finding or transition
       → proof table that the commit command shows before it asks.
 - [ ] The testing skill proves by risk: the risk classes, a costly break

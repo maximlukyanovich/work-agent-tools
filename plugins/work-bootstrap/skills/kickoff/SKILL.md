@@ -135,8 +135,8 @@ skill's approval.
    through, branching logic, a costly break where nobody looks), a recorded
    live check for the rest, a run on
    the old code only for a test that may pass by coincidence — and one read
-   of the slice's diff for what else it changes, and for a file, a function
-   or a number its text or the commit message names that the tree does not
+   of the slice's diff for what else it changes, and for a file, a function,
+   a flag or a number its text or the commit message names that the tree does not
    hold. Before an edit to state,
    the transition table again, each row with its proof. A slice ends with
    its next step as code blocks: the commit command while it is

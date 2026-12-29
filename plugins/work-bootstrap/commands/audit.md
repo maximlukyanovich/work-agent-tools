@@ -232,10 +232,11 @@ does not raise it again.
 
 8. **A merge that ends in silence.** Does every command that merges offer a
    plan document tracked in git, unless the rows the merge moves already
-   hold their new statuses, its status edit before the push — the status the row holds
-   once merged, a row the work unblocked moved with it — and the
+   hold their new statuses and no setting set by hand is open, its status edit before the push — the status the row holds
+   once merged, a row the work unblocked moved with it, the open settings set
+   by hand asked about — and the
    closing steps afterwards — result comment, worklog, the status of a plan
-   kept outside git, the settings left to set by hand, branch deletion, anything raised for another team? Does it delete the remote branch as
+   kept outside git and the settings set by hand that plan holds open, branch deletion, anything raised for another team? Does it delete the remote branch as
    the profile's `delete branch` says (`ask` without the key), and does the
    platform's setting agree — `delete_branch_on_merge` on GitHub,
    `remove_source_branch_after_merge` on GitLab, read only — and below
