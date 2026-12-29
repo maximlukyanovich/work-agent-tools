@@ -1072,7 +1072,11 @@ fix round creates, instead of accepting it for want of a file; its rubric
 treats a network failure, a 5xx or an unreadable 2xx on a write that is not
 idempotent as an unknown outcome — the screen drops the earlier result and
 rereads the state, and says "offline" only when the request surely never left.
+The plan's status lists each setting a change needs set by hand outside the
+code, with its environment, until the developer says it is set; the merge
+command's closing question asks about the open ones, and the handoff carries
+them into the next prompt.
 Check: checklist — the design-source item, audit §11; the testing skill, the
-fix-round and the review-ledger items, audit §5.
+fix-round and the review-ledger items, audit §5; the merge item, audit §8.
 Applies to: projects with a design source; projects with a testing skill;
-projects with a review command.
+projects with a review command; projects with a merge command.

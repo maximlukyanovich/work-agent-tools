@@ -235,7 +235,7 @@ does not raise it again.
    hold their new statuses, its status edit before the push — the status the row holds
    once merged, a row the work unblocked moved with it — and the
    closing steps afterwards — result comment, worklog, the status of a plan
-   kept outside git, branch deletion, anything raised for another team? Does it delete the remote branch as
+   kept outside git, the settings left to set by hand, branch deletion, anything raised for another team? Does it delete the remote branch as
    the profile's `delete branch` says (`ask` without the key), and does the
    platform's setting agree — `delete_branch_on_merge` on GitHub,
    `remove_source_branch_after_merge` on GitLab, read only — and below

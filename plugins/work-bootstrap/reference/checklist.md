@@ -57,7 +57,7 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       commit before the push — the status the row holds once merged, a row
       the work unblocked moved with it — and ends by offering the
       closing steps — result comment, worklog, the status of a plan kept
-      outside git, branch deletion, anything raised for another team —
+      outside git, the settings left to set by hand, branch deletion, anything raised for another team —
       as one question carrying the current state, and deletes the remote
       branch as the profile's `delete branch` says — `ask` (the default)
       merges without deleting; with `platform`, the platform's setting is on
