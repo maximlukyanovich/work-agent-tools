@@ -1064,7 +1064,15 @@ testing skill records a check through an imitation — an emulator, a mocked
 device, an event dispatched by code — as an imitation, never as live, and
 leaves the real device's path to a person; a guard over a whole class of
 entries is proved by walking the framework's registry, both ways, and goes
-red once without the guard.
-Check: checklist — the design-source item, audit §11; the testing skill
-item, audit §5.
-Applies to: projects with a design source; projects with a testing skill.
+red once without the guard. The read of the round's diff finds in the tree
+every file, function, flag or number a changed sentence or the commit message
+names. The review command gives a deferred finding of a project without a
+techdebt file a place in the gitignored `docs/local/techdebt.md`, which the
+fix round creates, instead of accepting it for want of a file; its rubric
+treats a network failure, a 5xx or an unreadable 2xx on a write that is not
+idempotent as an unknown outcome — the screen drops the earlier result and
+rereads the state, and says "offline" only when the request surely never left.
+Check: checklist — the design-source item, audit §11; the testing skill, the
+fix-round and the review-ledger items, audit §5.
+Applies to: projects with a design source; projects with a testing skill;
+projects with a review command.

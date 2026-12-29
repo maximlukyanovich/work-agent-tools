@@ -146,9 +146,10 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       delta pass counts, not lists, the missed minors and nits in lines the
       delta does not change; a cheap and real minor or nit is marked
       `fix-now`, and every other one gets its place in the report — a
-      techdebt row or `deferred (accepted: <reason>)`, a security finding
-      only techdebt — so none is `open` at the merge. A ready verdict with
-      `fix-now` ids or techdebt rows to write offers the fix round first, the
+      techdebt row, in the gitignored `docs/local/techdebt.md` when the
+      project has no file, or `deferred (accepted: <reason>)`, a security
+      finding only techdebt — so none is `open` at the merge. A ready
+      verdict with `fix-now` ids or techdebt rows to write offers the fix round first, the
       review of its delta next and the merge last; the merge first only on
       the developer's word. A contract from a neighbouring repository is read
       at its remote head — the remote whose URL names it, fetched with
@@ -216,8 +217,9 @@ Run it and show the result. Anything unchecked is reported, not quietly skipped.
       only for a test that may pass by coincidence; every state the fix
       touches; a transition table before any edit to state — with rows for
       the frame closed, reopened or remounted while a call is in flight; one
-      read of the round's diff for side effects; the techdebt rows the
-      review placed, written with the fixes; and a finding or transition
+      read of the round's diff for side effects, and for files, functions
+      and numbers its text names that the tree does not hold; the techdebt
+      rows the review placed, written with the fixes; and a finding or transition
       → proof table that the commit command shows before it asks.
 - [ ] The testing skill proves by risk: the risk classes, a costly break
       where nobody looks among them with its condition; a test asserts the

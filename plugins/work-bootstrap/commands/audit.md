@@ -95,7 +95,8 @@ does not raise it again.
    — or is the review left to someone's memory? Does a delta pass count, not
    list, the missed minors and nits in lines it does not change, mark a
    cheap and real one `fix-now`, and give every other one its place — a
-   techdebt row or `deferred (accepted: …)` — so none is `open` at the
+   techdebt row, local when the project has no file, or
+   `deferred (accepted: …)` — so none is `open` at the
    merge?
    And the other half: when findings are fixed — usually in the working
    session, from a pasted report — does a rule in `AGENTS.md` load the testing
@@ -103,7 +104,8 @@ does not raise it again.
    added measures, not fixes; the narrow fix; proof by risk; every state the
    fix touches, with a transition table before any edit to state — rows for
    the frame closed, reopened or remounted while a call is in flight among
-   them; one read of the round's diff; the techdebt rows written with the
+   them; one read of the round's diff, what its text names found in the
+   tree; the techdebt rows written with the
    fixes — and a proof table the commit command shows? Without it, each
    pass's fixes become the next pass's `major`s, or a round on a small task
    takes hours. Does the review end with the next step — the fix-round
@@ -116,8 +118,9 @@ does not raise it again.
    registry, which existing tests stay, tests of code conventions — and does the review's `test` lens grade
    by it, a removed guard and a false claim of coverage `major`?
    Does the rubric ask the four questions — pairs that must agree, a new
-   path doing all the old one did, empty against unset and a repeat, new
-   text true in every outcome? Does it read a neighbouring repository's
+   path doing all the old one did, empty against unset and a repeat, a
+   failed write that is not idempotent among it, new text true in every
+   outcome? Does it read a neighbouring repository's
    contract at its remote head — the remote whose URL names it, fetched with
    `--prune`, its base branch unless the task names another, a failed fetch
    named stale — and name the commit? Does it read every diff by three

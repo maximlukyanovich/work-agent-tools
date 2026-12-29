@@ -139,8 +139,10 @@ which carries the round:
   keyboard, screen reader, another order of events)? A precedent is copied
   whole. A doubt in the reasoning — "if…", "probably…", "fine anyway" —
   becomes a row, a check or a report line; a changed sentence is reread
-  whole, and a changed rule is searched for across the docs, the harness and
-  the tests;
+  whole, and every file, function, flag or number it names — in a doc
+  comment, a document, the commit message — is found in the tree and is what
+  the sentence says; a changed rule is searched for across the docs, the
+  harness and the tests;
 - **the proof handed back** before the commit is asked for, and shown by the
   commit command: one row per finding, or per transition of a state edit —
   the test (red on the old code where the rule asks for it) or the live
@@ -148,10 +150,12 @@ which carries the round:
   its ledger line;
 - **the techdebt places written** with the fixes — each finding the review
   placed in techdebt becomes its row (what breaks, who sees it, the
-  priority, the id), in the round's commit when the file is in git. What a
-  row says of the mechanism — which file a step reads, what a variable turns
-  on, how many tests fail and under which configuration — is checked
-  against the code or a probe first; a claim not checked is left out.
+  priority, the id), in the round's commit when the file is in git; a place
+  in `docs/local/techdebt.md` creates that file in the main tree when it is
+  missing. What a row says of the mechanism — which file a step reads, what
+  a variable turns on, how many tests fail and under which configuration —
+  is checked against the code or a probe first; a claim not checked is left
+  out.
 
 Observed on a live project: pass 2 found two new `major`s, both in states
 the pass-1 fixes had touched and not enumerated, and both untested — the
