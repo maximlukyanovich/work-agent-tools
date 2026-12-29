@@ -86,7 +86,8 @@ echo "no result"; exit 1
 
 A roadmap or another plan document the project tracks in git is edited in
 the branch and goes into the same merge request: unless the rows the merge
-moves already hold their new statuses, the merge command offers the status
+moves already hold their new statuses and the task's row holds no setting set
+by hand still open, the merge command offers the status
 edit as a commit before the push, by the document's own conventions —
 whatever else the branch changed in the document. The task's row takes the
 status it holds
@@ -95,7 +96,11 @@ release follows the merge — since the edit lands with the merge and an
 `in progress` would stay after it; it names the branch, since the merge
 request has no number yet. A row the work unblocked moves to its new status
 in the same edit, which also replaces the branch names of rows already merged
-with their merge request numbers. A plan kept outside git — ignored, local,
+with their merge request numbers. The task's row lists each setting the
+change needs set by hand outside the code — an environment variable, an
+admin value, a server secret — with its environment, until the developer
+says it is set — asked with the status edit, since a row in git does not
+change after the push; the handoff carries the open ones on. A plan kept outside git — ignored, local,
 in another repository — gets its edit as an item of the closing question
 below. Observed on a live project: a local roadmap no merge touched kept recommending work
 merged days before.
@@ -111,6 +116,9 @@ asked every time**, covering:
 - **the worklog**;
 - **the plan's status**, when the plan lives outside git — the task's row to
   where finished work goes, a row it unblocked to its new status;
+- **the settings set by hand** the plan's status holds open, when the plan
+  lives outside git, each with its environment — set now, or left open in
+  the row;
 - **deleting the branch** — locally, and on the remote when the profile's
   `delete branch` is `ask` or missing; with `merge` the merge command has
   deleted the remote branch without asking, with `platform` the platform

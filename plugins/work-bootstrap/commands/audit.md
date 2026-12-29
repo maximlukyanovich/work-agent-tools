@@ -95,7 +95,8 @@ does not raise it again.
    — or is the review left to someone's memory? Does a delta pass count, not
    list, the missed minors and nits in lines it does not change, mark a
    cheap and real one `fix-now`, and give every other one its place — a
-   techdebt row or `deferred (accepted: …)` — so none is `open` at the
+   techdebt row, local when the project has no file, or
+   `deferred (accepted: …)` — so none is `open` at the
    merge?
    And the other half: when findings are fixed — usually in the working
    session, from a pasted report — does a rule in `AGENTS.md` load the testing
@@ -103,7 +104,8 @@ does not raise it again.
    added measures, not fixes; the narrow fix; proof by risk; every state the
    fix touches, with a transition table before any edit to state — rows for
    the frame closed, reopened or remounted while a call is in flight among
-   them; one read of the round's diff; the techdebt rows written with the
+   them; one read of the round's diff, what its text names found in the
+   tree; the techdebt rows written with the
    fixes — and a proof table the commit command shows? Without it, each
    pass's fixes become the next pass's `major`s, or a round on a small task
    takes hours. Does the review end with the next step — the fix-round
@@ -111,12 +113,14 @@ does not raise it again.
    ids or techdebt rows are left, the merge command only without them —
    through `/work-bootstrap:handoff`, rather than a report to paste back?
    Does the testing skill hold proof by risk whole — the costly break where
-   nobody looks with its condition, what a test asserts, which existing tests
-   stay, tests of code conventions — and does the review's `test` lens grade
+   nobody looks with its condition, what a test asserts, a check through an
+   imitation recorded as one, a guard over a class of entries walking the
+   registry, which existing tests stay, tests of code conventions — and does the review's `test` lens grade
    by it, a removed guard and a false claim of coverage `major`?
    Does the rubric ask the four questions — pairs that must agree, a new
-   path doing all the old one did, empty against unset and a repeat, new
-   text true in every outcome? Does it read a neighbouring repository's
+   path doing all the old one did, empty against unset and a repeat, a
+   failed write that is not idempotent among it, new text true in every
+   outcome? Does it read a neighbouring repository's
    contract at its remote head — the remote whose URL names it, fetched with
    `--prune`, its base branch unless the task names another, a failed fetch
    named stale — and name the commit? Does it read every diff by three
@@ -228,10 +232,11 @@ does not raise it again.
 
 8. **A merge that ends in silence.** Does every command that merges offer a
    plan document tracked in git, unless the rows the merge moves already
-   hold their new statuses, its status edit before the push — the status the row holds
-   once merged, a row the work unblocked moved with it — and the
+   hold their new statuses and no setting set by hand is open, its status edit before the push — the status the row holds
+   once merged, a row the work unblocked moved with it, the open settings set
+   by hand asked about — and the
    closing steps afterwards — result comment, worklog, the status of a plan
-   kept outside git, branch deletion, anything raised for another team? Does it delete the remote branch as
+   kept outside git and the settings set by hand that plan holds open, branch deletion, anything raised for another team? Does it delete the remote branch as
    the profile's `delete branch` says (`ask` without the key), and does the
    platform's setting agree — `delete_branch_on_merge` on GitHub,
    `remove_source_branch_after_merge` on GitLab, read only — and below
@@ -273,7 +278,8 @@ does not raise it again.
 
 11. **Design fidelity.** With a design source: does the component skill extend
     the scale for an off-scale value instead of snapping, forbid inventing
-    what the design does not draw, require every interactive state and the
+    what the design does not draw (the plan asking what it does with a
+    long, missing or unknown value of outside data), require every interactive state and the
     design's global CSS to be carried over from the source, require a visible
     state wherever something loads, require a layout for real content (long
     names, empty and long lists, narrow widths), and ask for a deviation

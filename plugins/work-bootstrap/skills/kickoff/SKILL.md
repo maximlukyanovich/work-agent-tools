@@ -31,7 +31,9 @@ skill's approval.
    changes is the plan file.
 
 2. **Explore before asking.** Everything visible from the code, config, git
-   history, the issue and its links, and the design source is not a question.
+   history, the issue and its links, the answers to its questions — read
+   again before each slice, by `work-tracker`'s `issues` skill, "Questions
+   and decisions" — and the design source is not a question.
    Use exploration subagents for broad sweeps (one per area, at most three in
    parallel); read the critical files yourself afterwards. A subagent's
    report locates, it is not the source. Any contract wording the plan's
@@ -53,8 +55,10 @@ skill's approval.
 3. **Ask what the code cannot answer** — with the questionnaire tool, not as
    prose in chat:
    - **The recommendation goes first and is marked** `(Recommended)`. Every
-     other option carries a one-line trade-off, so the developer can choose
-     without asking back.
+     option says what the user sees and what it costs, the mechanism last;
+     a label from the code or the plan is spelled out or replaced by the
+     screen or path it stands for, and the question names the model it
+     starts from — so the developer chooses without asking back.
    - **A requirement that names a reference behaviour sets the
      recommendation.** "As in ChatGPT", "like the old app": the recommended
      option is the one that behaves as the reference does. A technical
@@ -131,7 +135,9 @@ skill's approval.
    through, branching logic, a costly break where nobody looks), a recorded
    live check for the rest, a run on
    the old code only for a test that may pass by coincidence — and one read
-   of the slice's diff for what else it changes. Before an edit to state,
+   of the slice's diff for what else it changes, and for a file, a function,
+   a flag or a number its text or the commit message names that the tree does not
+   hold. Before an edit to state,
    the transition table again, each row with its proof. A slice ends with
    its next step as code blocks: the commit command while it is
    uncommitted; once committed and the plan goes on, a fresh session or

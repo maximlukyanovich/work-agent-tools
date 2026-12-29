@@ -44,6 +44,12 @@ session holds.
    is never pasted into a prompt — the next session reads the file it lives
    in.
 
+   **Settings set by hand** are the exception, a line each: what a change
+   needs set outside the code (an environment variable, an admin value, a
+   server secret), with its environment, as the plan's status lists them —
+   the task's row, else the plan. One the developer has not called set stays
+   open from task to task, until they do.
+
 3. **Pick the next step** — named by the caller, or read from the state:
 
    | Boundary | Fresh session | `/compact` here |
@@ -54,7 +60,7 @@ session holds.
    | a review with an open `blocker` or `major`, which no `## Fix round` after the last pass names under `closes` or `left` with its commit, `fix` or `into` — one that does is a fix round's commit, the row "a task's last commit, or a fix round's"; an empty round's line, with neither, stays here | "Fix the open findings of pass N from `<ledger>` (R…) by the testing skill's fix round. Plan — `<path>`. Target — `<branch or worktree>`." — the ids but those a `## Fix round` of any pass names under `left` and those `disputed`, until the developer's word on them: they wait on it, and another round would not close them. None else → no prompt, the open question of what each waits on | no |
    | a review that reads ready | the task done: with `fix-now` ids open or techdebt rows to write, the fix prompt for them, the ids chosen as in the row above — the round's commit hands over the review of its delta, and that review the merge; without them, the merge command with the target. The merge command first only on the developer's word to ship now. Work left in the plan: "continue the task" | no |
    | before promoting | the merge command with the target | no |
-   | after a merge | the start of the next task — `/work-tracker:next` or the project's start command. Findings are not listed: by now each has its place; only a gap is named — an id still `open`, or a techdebt place whose row the file lacks | no |
+   | after a merge | the start of the next task — `/work-tracker:next` or the project's start command. Findings are not listed: by now each has its place; only a gap is named — an id still `open`, or a techdebt place whose row the file lacks — and the open settings (step 4) | no |
    | a commit in the middle of the plan, or the next slice of a long phase | the goal, what is done, where the decisions are, the next step; findings the ledger holds open come before the slice | `/compact <focus>`, then go on — by the criterion below |
 
    **A fresh session or `/compact` for the next slice.** A fresh session
@@ -93,6 +99,11 @@ session holds.
    the task's folder in the personal space — an entered session leaves to
    write it — and its block holds the prompt's words on the tree, then "Read
    `<absolute path>/NEXT.md` and continue."
+
+   The open settings of step 2 go into a prompt as one line — `Still to set
+   by hand: <setting> on <environment>; …` — and below a command's block as
+   plain text in the same words, so the command's arguments stay its own.
+   None open → no line.
 
 5. **Say how to choose the model** when the next phase is routine — a merge,
    tracker tails: the `/model` picker with `s` switches that session only;

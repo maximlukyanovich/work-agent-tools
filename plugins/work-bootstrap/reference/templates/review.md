@@ -107,7 +107,9 @@ update it stays empty.
    `fix-now`. Every other `minor` and `nit` gets its place in the same
    report: a row for the project's techdebt file — what breaks, who sees it,
    the priority — or `deferred (accepted: <reason>)`; a `security` finding
-   goes only to techdebt, or where the developer's word puts it. The ledger
+   goes only to techdebt, or where the developer's word puts it. A project
+   without a techdebt file is no reason to accept: the report proposes the
+   gitignored `docs/local/techdebt.md`, and the place names it. The ledger
    records the place as the status, the developer's word overturns it, and
    the fix round writes the techdebt rows. These do not hold the merge, and
    none stays `open` past it: the ledger lives outside git, by branch, so an
@@ -215,8 +217,12 @@ update it stays empty.
   marks in the UI; a write past the model (`update`, a bulk operation) is
   the usual case. Empty is not unset — `0`, `""`, `[]`, a missing key — and
   a repeat — a double click, a retried job or webhook — does not repeat a
-  side effect. New text — a log line, an error, UI copy — is true in every
-  outcome: success, partial failure, timeout, the flag off.
+  side effect. A network failure, a 5xx or an unreadable 2xx on a write that
+  is not idempotent leaves its outcome unknown: the screen drops the earlier
+  result and rereads the state instead of offering a plain retry, and says
+  "offline" only when the request surely never left. New text — a log line,
+  an error, UI copy — is true in every outcome: success, partial failure,
+  timeout, the flag off.
 - UI: an element that holds the focus and leaves the page outside a modal's
   focus scope with nowhere named for the focus to go — the plan's state table
   names it (`kickoff`); the browser drops it to `<body>`. A `nit`; `minor`

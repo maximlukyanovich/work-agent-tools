@@ -1052,3 +1052,33 @@ techdebt row only what it checked of the mechanism against the code or a
 probe.
 Check: checklist — the review ledger item; audit §5.
 Applies to: projects with a review command and its ledger.
+
+## 2026-12-13 · plan-proof-handoff
+
+What: the component skill's rule against inventing what the design does
+not draw covers the values the mock drew short — for each field filled from
+outside and each data state the plan asks what the design does with a long
+value without spaces, a missing value, an unknown state, and what the
+design's rules leave open goes to the designer before the code. The
+testing skill records a check through an imitation — an emulator, a mocked
+device, an event dispatched by code — as an imitation, never as live, and
+leaves the real device's path to a person; a guard over a whole class of
+entries is proved by walking the framework's registry, both ways, and goes
+red once without the guard. The read of the round's diff finds in the tree
+every file, function, flag or number a changed sentence or the commit message
+names. The review command gives a deferred finding of a project without a
+techdebt file a place in the gitignored `docs/local/techdebt.md`, which the
+fix round creates, instead of accepting it for want of a file; its rubric
+treats a network failure, a 5xx or an unreadable 2xx on a write that is not
+idempotent as an unknown outcome — the screen drops the earlier result and
+rereads the state, and says "offline" only when the request surely never left.
+The plan's status lists each setting a change needs set by hand outside the
+code, with its environment, until the developer says it is set; the merge
+command asks about the open ones with the status edit before the push —
+offered for them even when the rows already hold their new statuses — or
+in its closing question for a plan kept outside git, and the handoff carries
+them into the next prompt.
+Check: checklist — the design-source item, audit §11; the testing skill, the
+fix-round and the review-ledger items, audit §5; the merge item, audit §8.
+Applies to: projects with a design source; projects with a testing skill;
+projects with a review command; projects with a merge command.
